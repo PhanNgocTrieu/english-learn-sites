@@ -1,0 +1,22 @@
+name: english-learn-sites
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: english_learn
+    ports:
+      # Chỉ mở trên máy này. 5442 để tránh trùng PostgreSQL của dự án khác.
+      - "127.0.0.1:5442:5432"
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d english_learn"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  db-data:

@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+/* Mọi màu nằm ở đây. Thêm dark mode sau này chỉ cần đổi các giá trị này. */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-page: #ffffff;
+  --color-surface: #f4f6f9;
+  --color-line: #d8dee7;
+  --color-control: #738096;
+  --color-ink: #172133;
+  --color-muted: #536076;
+  --color-accent: #1d4fa8;
+  --color-accent-strong: #163d84;
+  --color-accent-soft: #e8effb;
+  --color-correct: #17653b;
+  --color-correct-soft: #e7f5ec;
+  --color-wrong: #a92a21;
+  --color-wrong-soft: #fdeeec;
+  --color-notice: #7a4b00;
+  --color-notice-soft: #fdf3dc;
+
+  --font-sans: var(--font-be-vietnam-pro), system-ui, sans-serif;
+  --radius-md: 0.5rem;
+}
+
+@layer base {
+  body {
+    background: var(--color-page);
+    color: var(--color-ink);
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition-duration: 0s !important;
+      animation-duration: 0s !important;
+    }
+  }
+}

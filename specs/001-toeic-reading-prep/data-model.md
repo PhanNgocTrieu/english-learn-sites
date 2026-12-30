@@ -10,11 +10,11 @@ Bảng `user` có từ đầu: `id`, `name`, `email`, `email_verified`, `image?`
 |---|---|
 | `exams` | `id` (ví dụ `toeic-reading`), `name`, `score_min`, `score_max`, `score_step`, `disclaimer`, `enabled` |
 | `exam_parts` | `id`, `exam_id`, `code`, `name`, `position`, `choice_count` |
-| `exam_blueprints` | `id`, `exam_id`, `name`, `duration_seconds` |
+| `exam_blueprints` | `id`, `exam_id`, `code`, `name`, `duration_seconds` |
 | `blueprint_parts` | `blueprint_id`, `part_id`, `question_count`, `item_count?`, `multi_passage_question_count?` |
 
 - TOEIC Reading: thang 5–495, mọi part có 4 lựa chọn. VSTEP Đọc: 4 bài, 40 câu, 60 phút, chỉ bật khi kiểm thử.
-- `(exam_id, code)` là duy nhất. Nạp lại cấu hình không xóa part đã có nội dung.
+- `(exam_id, code)` là duy nhất ở `exam_parts` và `exam_blueprints`; nạp lại cấu hình cập nhật theo mã nên ID không đổi. Part không còn trong cấu hình được giữ lại và báo ra.
 
 ## Nội dung
 

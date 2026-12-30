@@ -7,7 +7,7 @@ Phiên bản được tra trên npm ngày 2026-12-30. Bối cảnh sản phẩm:
 - **Decision**: Một ứng dụng Next.js 16 với TypeScript và Tailwind 4, chạy trên Node.js >= 24.
 - **Rationale**: Người học và quản trị dùng chung một codebase. `ts-fsrs` 6.0.1 yêu cầu Node >= 24.
 - **Alternatives considered**: Tách frontend và backend: thêm một dự án phải vận hành mà spec không cần. Fork OpenLingo: dùng SM-2 và xoay quanh chat AI, khác luồng thi thử.
-- **Chưa xác minh**: TypeScript 7.1 với Next.js 16.5. Cần build thử.
+- **Đã kiểm tra khi cài đặt**: Dùng TypeScript 6.0 và ESLint 9. `typescript-eslint` 8.79 (đi kèm `eslint-config-next`) chỉ hỗ trợ TypeScript dưới 6.1; một số plugin chưa hỗ trợ ESLint 10. Build, kiểm tra kiểu và lint đạt với bộ này.
 
 ## 2. Database
 

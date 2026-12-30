@@ -10,7 +10,7 @@ Lý do của từng lựa chọn nằm trong [research.md](./research.md).
 
 ## Technical Context
 
-**Language/Version**: TypeScript, Node.js >= 24 (yêu cầu của `ts-fsrs` 6)
+**Language/Version**: TypeScript 6.0, Node.js >= 24 (yêu cầu của `ts-fsrs` 6)
 
 **Primary Dependencies**: Next.js 16, React 19, Tailwind CSS 4, Drizzle ORM 0.45, ts-fsrs 6, Zod 4; Better Auth 1.7 ở bước đăng nhập
 
@@ -120,7 +120,7 @@ tests/
 |---|---|
 | Thiếu nội dung: một đề đầy đủ cần 100 câu đã duyệt | Đề rút gọn 50 câu; soạn nội dung song song với lập trình |
 | Repo công khai có thể làm lộ khóa bí mật hoặc email cá nhân | Không commit `.env`; dùng địa chỉ noreply của GitHub cho commit; kiểm tra trước mỗi lần push |
-| Các phiên bản mới chưa được chạy thử cùng nhau, nhất là TypeScript 7 với Next.js 16 | Build thử ngay ở task đầu tiên; nếu lỗi thì hạ TypeScript xuống bản Next.js hỗ trợ |
+| Nâng cấp TypeScript 7 hoặc ESLint 10 làm hỏng lint | Giữ TypeScript 6.0 và ESLint 9 cho tới khi `eslint-config-next` hỗ trợ |
 | Đưa lên mạng khi chưa có đăng nhập thì ai cũng vào được trang quản trị | Tài khoản cục bộ không chạy ở chế độ production; có test cho việc này |
 | Thêm đăng nhập muộn phải sửa nhiều chỗ | Mọi trang và API lấy người dùng qua một hàm duy nhất; dữ liệu học gắn với `user_id` ngay từ đầu |
 

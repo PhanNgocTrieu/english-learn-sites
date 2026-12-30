@@ -13,28 +13,28 @@
 ## Phase 1: Setup
 
 - [X] T001 Tạo `.gitignore` (gồm `.env*` trừ `.env.example`, `node_modules`, `.next`, `.claude/settings.local.json`); xóa khối "Sync Impact Report" trong `.specify/memory/constitution.md`; chạy `git init`, đặt `user.email` của riêng repo thành địa chỉ noreply của GitHub; commit tài liệu lên `main`, push tới `https://github.com/PhanNgocTrieu/english-learn-sites.git`, rồi tạo nhánh `001-toeic-reading-prep`
-- [ ] T002 Khởi tạo Next.js 16, TypeScript, Tailwind 4 và script `check` trong `package.json`, `tsconfig.json`, `next.config.ts`, `src/app/layout.tsx`; build thử, nếu TypeScript 7 không tương thích thì hạ phiên bản và ghi kết quả vào `specs/001-toeic-reading-prep/research.md` mục 1
-- [ ] T003 Tạo PostgreSQL cho phát triển và cho test trong `docker-compose.yml`, giá trị mẫu trong `.env.example`, kiểm tra biến môi trường bằng Zod trong `src/lib/env.ts`
-- [ ] T004 [P] Cấu hình Vitest trong `vitest.config.ts` và database test tách riêng, dọn sạch giữa các test, trong `tests/integration/setup.ts`
-- [ ] T005 [P] Cấu hình Playwright với desktop, màn hình 360px và axe trong `playwright.config.ts` và `tests/e2e/fixtures.ts`
+- [X] T002 Khởi tạo Next.js 16, TypeScript, Tailwind 4 và script `check` trong `package.json`, `tsconfig.json`, `next.config.ts`, `src/app/layout.tsx`; build thử, nếu TypeScript 7 không tương thích thì hạ phiên bản và ghi kết quả vào `specs/001-toeic-reading-prep/research.md` mục 1
+- [X] T003 Tạo PostgreSQL cho phát triển và cho test trong `docker-compose.yml`, giá trị mẫu trong `.env.example`, kiểm tra biến môi trường bằng Zod trong `src/lib/env.ts`
+- [X] T004 [P] Cấu hình Vitest trong `vitest.config.ts` và database test tách riêng, dọn sạch giữa các test, trong `tests/integration/setup.ts`
+- [X] T005 [P] Cấu hình Playwright với desktop, màn hình 360px và axe trong `playwright.config.ts` và `tests/e2e/fixtures.ts`
 
 ## Phase 2: Foundational
 
 **Mục đích**: phần mọi user story đều cần. Chưa xong thì chưa bắt đầu story nào.
 
-- [ ] T006 Cấu hình Drizzle, kết nối `pg` và script `db:migrate` trong `drizzle.config.ts` và `src/db/client.ts`
-- [ ] T007 [P] Tạo bảng `user` trong `src/db/schema/user.ts`. Ràng buộc: `data-model.md` `user.id`, `data-model.md` `user.role`.
-- [ ] T008 [P] Tạo bảng kỳ thi và mẫu đề trong `src/db/schema/exams.ts`. Ràng buộc: `data-model.md` `exams.id`, `data-model.md` `exam_parts.code`, `data-model.md` `exam_parts.choice_count`, `data-model.md` `blueprint_parts.question_count`, `data-model.md` `blueprint_parts.item_count`, `data-model.md` `blueprint_parts.multi_passage_question_count`.
-- [ ] T009 Sinh và chạy migration đầu tiên trong `drizzle/`
-- [ ] T010 [P] Viết cấu hình TOEIC Reading (Part 5, 6, 7; đề đầy đủ 75 phút; đề rút gọn 2.250 giây; tuyên bố về ETS) trong `config/exams/toeic-reading.json`. Ràng buộc: `data-model.md` `exams.score_min`, `data-model.md` `exams.score_max`, `data-model.md` `exams.score_step`.
-- [ ] T011 Viết test nạp cấu hình trong `tests/integration/exams-sync.test.ts`: nạp hai lần không tạo trùng; không xóa part đã có nội dung
-- [ ] T012 Viết schema cấu hình và lệnh `exams:sync` trong `src/modules/exams/config.ts` và `scripts/sync-exams.ts`
-- [ ] T013 Viết test quyền trong `tests/integration/current-user.test.ts`: người học bị từ chối ở phần quản trị; ứng dụng không khởi động ở production khi dùng tài khoản cục bộ
-- [ ] T014 Viết `getCurrentUser()`, `requireUser()`, `requireAdmin()` trong `src/lib/current-user.ts`, chặn production trong `src/instrumentation.ts`, lệnh `users:local` trong `scripts/create-local-users.ts`
-- [ ] T015 [P] Viết định dạng lỗi API theo `contracts/http-api.md` trong `src/lib/api-error.ts`
-- [ ] T016 [P] Khai báo màu, chữ, khoảng cách và focus cho giao diện sáng, một màu nhấn, đạt tương phản AA, trong `src/app/globals.css`; font hỗ trợ tiếng Việt trong `src/app/layout.tsx`
-- [ ] T017 Tạo nút, trường nhập, thông báo và hộp thoại dùng được bằng bàn phím, vùng chạm từ 44px, trong `src/components/ui/`
-- [ ] T018 Tạo khung người học (Học, Luyện đề, Ôn tập, Tiến độ; thanh dưới trên điện thoại, cột trái trên desktop; tuyên bố về ETS) trong `src/app/(learner)/layout.tsx`, khung quản trị trong `src/app/admin/layout.tsx`, nút đổi tài khoản khi phát triển trong `src/components/dev-user-switcher.tsx`
+- [X] T006 Cấu hình Drizzle, kết nối `pg` và script `db:migrate` trong `drizzle.config.ts` và `src/db/client.ts`
+- [X] T007 [P] Tạo bảng `user` trong `src/db/schema/user.ts`. Ràng buộc: `data-model.md` `user.id`, `data-model.md` `user.role`.
+- [X] T008 [P] Tạo bảng kỳ thi và mẫu đề trong `src/db/schema/exams.ts`. Ràng buộc: `data-model.md` `exams.id`, `data-model.md` `exam_parts.code`, `data-model.md` `exam_parts.choice_count`, `data-model.md` `blueprint_parts.question_count`, `data-model.md` `blueprint_parts.item_count`, `data-model.md` `blueprint_parts.multi_passage_question_count`.
+- [X] T009 Sinh và chạy migration đầu tiên trong `drizzle/`
+- [X] T010 [P] Viết cấu hình TOEIC Reading (Part 5, 6, 7; đề đầy đủ 75 phút; đề rút gọn 2.250 giây; tuyên bố về ETS) trong `config/exams/toeic-reading.json`. Ràng buộc: `data-model.md` `exams.score_min`, `data-model.md` `exams.score_max`, `data-model.md` `exams.score_step`.
+- [X] T011 Viết test nạp cấu hình trong `tests/integration/exams-sync.test.ts`: nạp hai lần không tạo trùng; không xóa part đã có nội dung
+- [X] T012 Viết schema cấu hình và lệnh `exams:sync` trong `src/modules/exams/config.ts` và `scripts/sync-exams.ts`
+- [X] T013 Viết test quyền trong `tests/integration/current-user.test.ts`: người học bị từ chối ở phần quản trị; ứng dụng không khởi động ở production khi dùng tài khoản cục bộ
+- [X] T014 Viết `getCurrentUser()`, `requireUser()`, `requireAdmin()` trong `src/lib/current-user.ts`, chặn production trong `src/instrumentation.ts`, lệnh `users:local` trong `scripts/create-local-users.ts`
+- [X] T015 [P] Viết định dạng lỗi API theo `contracts/http-api.md` trong `src/lib/api-error.ts`
+- [X] T016 [P] Khai báo màu, chữ, khoảng cách và focus cho giao diện sáng, một màu nhấn, đạt tương phản AA, trong `src/app/globals.css`; font hỗ trợ tiếng Việt trong `src/app/layout.tsx`
+- [X] T017 Tạo nút, trường nhập, thông báo và hộp thoại dùng được bằng bàn phím, vùng chạm từ 44px, trong `src/components/ui/`
+- [X] T018 Tạo khung người học (Học, Luyện đề, Ôn tập, Tiến độ; thanh dưới trên điện thoại, cột trái trên desktop; tuyên bố về ETS) trong `src/app/(learner)/layout.tsx`, khung quản trị trong `src/app/admin/layout.tsx`, nút đổi tài khoản khi phát triển trong `src/components/dev-user-switcher.tsx`
 
 **Dừng để chủ dự án xem**: mở được ứng dụng, đổi được hai tài khoản, xem hướng giao diện.
 
