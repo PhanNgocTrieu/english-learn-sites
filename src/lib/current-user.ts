@@ -1,11 +1,11 @@
-import { eq } from "drizzle-orm";
+import { and, inArray, like } from "drizzle-orm";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { getDb } from "../db/client";
 import { user, type User } from "../db/schema";
 import { ApiError } from "./api-error";
 import { getEnv } from "./env";
-import { LOCAL_ADMIN_ID, LOCAL_LEARNER_ID, LOCAL_USER_COOKIE } from "./local-users";
+import { LOCAL_LEARNER_ID, LOCAL_USER_COOKIE } from "./local-users";
 
 /** Tài khoản cục bộ không có mật khẩu, nên không bao giờ được chạy ở production. */
 export function assertSafeIdentity(): void {
@@ -25,9 +25,13 @@ export async function getCurrentUser(): Promise<User | null> {
   assertSafeIdentity();
   if (!getEnv().LOCAL_USERS) return null;
 
-  const chosen = cookieStore.get(LOCAL_USER_COOKIE)?.value;
-  const id = chosen === LOCAL_ADMIN_ID ? LOCAL_ADMIN_ID : LOCAL_LEARNER_ID;
-  const [found] = await getDb().select().from(user).where(eq(user.id, id));
+  const chosen = cookieStore.get(LOCAL_USER_COOKIE)?.value ?? LOCAL_LEARNER_ID;
+  // Chỉ tài khoản cục bộ mới có email `@localhost`; cookie không bao giờ chọn được tài khoản thật.
+  const local = await getDb()
+    .select()
+    .from(user)
+    .where(and(inArray(user.id, [chosen, LOCAL_LEARNER_ID]), like(user.email, "%@localhost")));
+  const found = local.find(({ id }) => id === chosen) ?? local[0];
   if (!found) throw new Error("Chưa có tài khoản cục bộ. Hãy chạy `pnpm users:local`.");
   return found;
 }

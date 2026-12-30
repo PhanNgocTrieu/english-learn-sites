@@ -10,6 +10,7 @@ const items: NavItem[] = [
   { href: "/admin", label: "Tổng quan" },
   { href: "/admin/content", label: "Nội dung" },
   { href: "/admin/import", label: "Nhập file" },
+  { href: "/admin/forms", label: "Đề thi" },
   { href: "/admin/reports", label: "Báo lỗi" },
   { href: "/", label: "Xem trang người học" },
 ];

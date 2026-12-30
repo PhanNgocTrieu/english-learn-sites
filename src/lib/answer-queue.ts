@@ -16,7 +16,13 @@ export class AnswerQueue<T> {
   constructor(
     attemptId: string,
     private readonly storage: Storage,
-    private readonly send: (position: number, answer: T, ageMs: number) => Promise<SendResult>,
+    private readonly send: (
+      position: number,
+      answer: T,
+      ageMs: number,
+      /** `false` khi người học đã đổi lựa chọn trong lúc chờ gửi. */
+      isLatest: () => boolean,
+    ) => Promise<SendResult>,
     private readonly now: () => number = Date.now,
   ) {
     this.storageKey = `answers:${attemptId}`;
@@ -45,10 +51,11 @@ export class AnswerQueue<T> {
       const next = this.entries.entries().next().value;
       if (!next) return true;
       const [position, entry] = next;
-      const result = await this.send(position, entry.answer, Math.max(0, this.now() - entry.at));
+      const isLatest = () => this.entries.get(position) === entry;
+      const result = await this.send(position, entry.answer, Math.max(0, this.now() - entry.at), isLatest);
       if (result === "retry") return false;
       // Người học có thể đã đổi lựa chọn trong lúc chờ; khi đó giữ lại để gửi tiếp.
-      if (this.entries.get(position) === entry) this.entries.delete(position);
+      if (isLatest()) this.entries.delete(position);
       this.save();
     }
   }

@@ -43,6 +43,15 @@ export type AttemptView = {
   items: ItemView[];
 };
 
+export async function getAttemptMode(db: DbExecutor, learner: User, attemptId: string): Promise<AttemptView["mode"]> {
+  const [attempt] = await db
+    .select({ mode: attempts.mode })
+    .from(attempts)
+    .where(and(eq(attempts.id, attemptId), eq(attempts.userId, learner.id)));
+  if (!attempt) throw new ApiError("not_found");
+  return attempt.mode;
+}
+
 export async function getAttempt(
   db: DbExecutor,
   learner: User,

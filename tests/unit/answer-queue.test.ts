@@ -19,7 +19,7 @@ test("gửi được thì không còn gì chờ", async () => {
   const queue = create();
   queue.put(1, "A");
   expect(await queue.flush()).toBe(true);
-  expect(send).toHaveBeenCalledWith(1, "A", 0);
+  expect(send).toHaveBeenCalledWith(1, "A", 0, expect.any(Function));
   expect(queue.pending()).toEqual({});
   expect(data.size).toBe(0);
 });
@@ -38,7 +38,7 @@ test("mất mạng thì giữ lại, kể cả sau khi tải lại trang, và g�
   clock.now += 7_000;
   send.mockResolvedValueOnce("sent");
   expect(await reloaded.flush()).toBe(true);
-  expect(send).toHaveBeenLastCalledWith(3, "B", 7_000);
+  expect(send).toHaveBeenLastCalledWith(3, "B", 7_000, expect.any(Function));
 });
 
 test("đổi lựa chọn trong lúc đang gửi: lựa chọn mới vẫn được gửi", async () => {

@@ -1,8 +1,5 @@
 import { expect, switchToAdmin, test } from "./fixtures";
-import { openQuestion, resetLearner } from "./learner";
-
-test.describe.configure({ mode: "serial" });
-test.beforeEach(resetLearner);
+import { openQuestion } from "./learner";
 
 test("Part 5: làm, xem giải thích, tải lại trang rồi làm tiếp tới kết quả", async ({ page, expectAccessible }) => {
   await page.goto("/practice");

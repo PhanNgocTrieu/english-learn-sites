@@ -34,7 +34,7 @@ test("người học bị từ chối ở phần quản trị", async () => {
   await expect(requireAdmin()).resolves.toMatchObject({ role: "admin" });
 });
 
-test("cookie không chọn được tài khoản ngoài hai tài khoản cục bộ", async () => {
+test("cookie không chọn được tài khoản thật", async () => {
   await db.insert(user).values({ id: "other", name: "Khác", email: "other@example.test", role: "admin" });
   request.cookie = "other";
   expect(await getCurrentUser()).toMatchObject({ id: LOCAL_LEARNER_ID });

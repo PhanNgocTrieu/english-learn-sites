@@ -3,6 +3,7 @@ import { PageHeader } from "@/components/page-header";
 import { getDb } from "@/db/client";
 import { examBlueprints, exams } from "@/db/schema";
 import { requireAdminPage } from "@/lib/current-user";
+import { formatMinutes } from "@/lib/format";
 
 export default async function AdminPage() {
   await requireAdminPage();
@@ -21,7 +22,7 @@ export default async function AdminPage() {
             <span>
               {row.exam}: {row.name}
             </span>
-            <span className="text-muted">{(row.seconds / 60).toLocaleString("vi-VN")} phút</span>
+            <span className="text-muted">{formatMinutes(row.seconds)}</span>
           </li>
         ))}
       </ul>

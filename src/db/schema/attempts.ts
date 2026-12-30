@@ -2,6 +2,7 @@ import { sql } from "drizzle-orm";
 import { boolean, check, index, integer, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
 import { questionVersions } from "./content";
 import { examParts } from "./exams";
+import { testForms } from "./forms";
 import { user } from "./user";
 
 export const ATTEMPT_MODES = ["practice", "mock"] as const;
@@ -16,6 +17,7 @@ export const attempts = pgTable(
       .references(() => user.id, { onDelete: "cascade" }),
     mode: text({ enum: ATTEMPT_MODES }).notNull(),
     partId: uuid("part_id").references(() => examParts.id),
+    formId: uuid("form_id").references(() => testForms.id),
     status: text({ enum: ATTEMPT_STATUSES }).notNull().default("in_progress"),
     startedAt: timestamp("started_at", { withTimezone: true }).notNull(),
     deadlineAt: timestamp("deadline_at", { withTimezone: true }),
@@ -26,9 +28,16 @@ export const attempts = pgTable(
     uniqueIndex("attempts_one_practice_per_part")
       .on(table.userId, table.partId)
       .where(sql`${table.status} = 'in_progress' and ${table.mode} = 'practice'`),
+    uniqueIndex("attempts_one_mock")
+      .on(table.userId)
+      .where(sql`${table.status} = 'in_progress' and ${table.mode} = 'mock'`),
     check("attempts_mode", sql`${table.mode} in ('practice', 'mock')`),
     check("attempts_status", sql`${table.status} in ('in_progress', 'submitted', 'abandoned')`),
     check("attempts_practice_part", sql`${table.mode} <> 'practice' or ${table.partId} is not null`),
+    check(
+      "attempts_mock_form",
+      sql`${table.mode} <> 'mock' or (${table.formId} is not null and ${table.deadlineAt} is not null)`,
+    ),
     check("attempts_submitted", sql`(${table.status} = 'submitted') = (${table.submittedAt} is not null)`),
   ],
 );

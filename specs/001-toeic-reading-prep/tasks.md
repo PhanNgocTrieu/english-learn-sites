@@ -105,17 +105,17 @@
 
 **Independent Test**: Làm đề rút gọn, để hết giờ, kiểm tra điểm và phần xem lại.
 
-- [ ] T053 [P] [US3] Viết test ghép đề trong `tests/unit/form-assembly.test.ts`: khớp chính xác số câu, đủ 25 câu nhiều đoạn ở đề đầy đủ, ưu tiên mục chưa dùng, thiếu nội dung thì từ chối
-- [ ] T054 [P] [US3] Viết test thi thử với đồng hồ giả trong `tests/integration/mock-attempts.test.ts`: hết giờ, nộp hai lần, lưu sau hạn, hai thiết bị với `ageMs`, câu trống, một lượt đang làm, không có đáp án trong mọi phản hồi trước khi nộp
-- [ ] T055 [US3] Tạo bảng đề và migration trong `src/db/schema/forms.ts`. Ràng buộc: `data-model.md` `test_forms.status`, `data-model.md` `test_form_items.position`.
-- [ ] T056 [US3] Viết ghép đề và kiểm tra sẵn sàng trong `src/modules/exams/forms.ts`
-- [ ] T057 [US3] Tạo trang quản lý đề trong `src/app/admin/forms/page.tsx`
-- [ ] T058 [US3] Viết bắt đầu, lưu, chốt bài và chốt bài quá hạn trong `src/modules/attempts/mock.ts`. Ràng buộc: `data-model.md` `attempts.submitted_at`, `data-model.md` `attempt_questions.selected_key`, `data-model.md` `attempt_questions.selected_at`, `data-model.md` `attempt_questions.marked`.
-- [ ] T059 [US3] Mở rộng `src/app/api/attempts/` cho thi thử và thêm `src/app/api/attempts/[id]/submit/route.ts`
-- [ ] T060 [US3] Tạo danh sách đề trong `src/app/(learner)/mock/page.tsx`
-- [ ] T061 [US3] Tạo đồng hồ theo giờ máy chủ, bảng số câu, đánh dấu và xác nhận nộp trong `src/components/attempt/mock/`; gửi hết câu chờ trước khi nộp; báo rõ khi câu offline tới muộn
-- [ ] T062 [US3] Tạo kết quả theo part và xem lại từng câu trong `src/app/(learner)/attempts/[id]/result/page.tsx`
-- [ ] T063 [US3] Viết luồng thi, hết giờ và xem lại trong `tests/e2e/mock.spec.ts`, gồm bàn phím và 360px
+- [X] T053 [P] [US3] Viết test ghép đề trong `tests/unit/form-assembly.test.ts`: khớp chính xác số câu, đủ 25 câu nhiều đoạn ở đề đầy đủ, ưu tiên mục chưa dùng, thiếu nội dung thì từ chối
+- [X] T054 [P] [US3] Viết test thi thử với đồng hồ giả trong `tests/integration/mock-attempts.test.ts`: hết giờ, nộp hai lần, lưu sau hạn, hai thiết bị với `ageMs`, câu trống, một lượt đang làm, không có đáp án trong mọi phản hồi trước khi nộp
+- [X] T055 [US3] Tạo bảng đề và migration trong `src/db/schema/forms.ts`. Ràng buộc: `data-model.md` `test_forms.status`, `data-model.md` `test_form_items.position`.
+- [X] T056 [US3] Viết ghép đề và kiểm tra sẵn sàng trong `src/modules/exams/forms.ts`
+- [X] T057 [US3] Tạo trang quản lý đề trong `src/app/admin/forms/page.tsx`
+- [X] T058 [US3] Viết bắt đầu, lưu, chốt bài và chốt bài quá hạn trong `src/modules/attempts/mock.ts`. Ràng buộc: `data-model.md` `attempts.submitted_at`, `data-model.md` `attempt_questions.selected_key`, `data-model.md` `attempt_questions.selected_at`, `data-model.md` `attempt_questions.marked`.
+- [X] T059 [US3] Mở rộng `src/app/api/attempts/` cho thi thử và thêm `src/app/api/attempts/[id]/submit/route.ts`
+- [X] T060 [US3] Tạo danh sách đề trong `src/app/(learner)/mock/page.tsx`
+- [X] T061 [US3] Tạo đồng hồ theo giờ máy chủ, bảng số câu, đánh dấu và xác nhận nộp trong `src/components/attempt/mock/`; gửi hết câu chờ trước khi nộp; báo rõ khi câu offline tới muộn
+- [X] T062 [US3] Tạo kết quả theo part và xem lại từng câu trong `src/app/(learner)/attempts/[id]/result/page.tsx`
+- [X] T063 [US3] Viết luồng thi, hết giờ và xem lại trong `tests/e2e/mock.spec.ts`, gồm bàn phím và 360px
 
 **Dừng để chủ dự án xem**: làm đề rút gọn. Cần đủ 50 câu đã được chủ dự án duyệt.
 

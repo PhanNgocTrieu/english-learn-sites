@@ -26,7 +26,7 @@ test("người học không vào được trang quản trị, quản trị viên
 
   await switchToAdmin(page);
   await expect(page.getByText("TOEIC Reading: Đề rút gọn")).toBeVisible();
-  await expect(page.getByText("37,5 phút")).toBeVisible();
+  await expect(page.getByText("37 phút 30 giây")).toBeVisible();
   await expectAccessible();
 
   await page.getByRole("button", { name: "Đổi sang Người học" }).click();
