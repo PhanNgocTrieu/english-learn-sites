@@ -8,6 +8,7 @@ import {
   itemVersions,
   questionVersions,
   type Choice,
+  type GlossaryEntry,
   type Passage,
   type User,
 } from "../../db/schema";
@@ -23,12 +24,18 @@ export type QuestionView = {
   marked: boolean;
 } & Partial<AnswerResult>;
 
-export type ItemView = {
-  itemId: string;
-  partId: string;
+/** Phần dùng chung của mọi câu trong một mục. */
+export type ItemContext = {
   partName: string;
   passages: Passage[];
   attribution: { text: string; url: string | null } | null;
+};
+
+export type ItemView = ItemContext & {
+  itemId: string;
+  partId: string;
+  /** Trống cho tới khi mọi câu của mục đã có kết quả, vì nghĩa của từ có thể gợi ý đáp án. */
+  glossary: GlossaryEntry[];
   questions: QuestionView[];
 };
 
@@ -42,6 +49,12 @@ export type AttemptView = {
   serverNow: Date;
   items: ItemView[];
 };
+
+/** Dòng ghi nguồn, chỉ có khi giấy phép yêu cầu. */
+export function attributionOf(version: typeof itemVersions.$inferSelect): ItemContext["attribution"] {
+  if (!version.attributionRequired || !version.attributionText) return null;
+  return { text: version.attributionText, url: version.sourceUrl };
+}
 
 export async function getAttemptMode(db: DbExecutor, learner: User, attemptId: string): Promise<AttemptView["mode"]> {
   const [attempt] = await db
@@ -83,10 +96,8 @@ export async function getAttempt(
         partId: part.id,
         partName: part.name,
         passages: version.passages,
-        attribution:
-          version.attributionRequired && version.attributionText
-            ? { text: version.attributionText, url: version.sourceUrl }
-            : null,
+        attribution: attributionOf(version),
+        glossary: version.glossary,
         questions: [],
       };
       items.push(item);
@@ -104,6 +115,7 @@ export async function getAttempt(
         explanationVi: question.explanationVi,
       }),
     });
+    if (!revealed) item!.glossary = [];
   }
 
   const { id, mode, status, startedAt, submittedAt, deadlineAt } = attempt;

@@ -45,10 +45,10 @@ Nộp bài thi thử. Gửi lại vẫn trả `200` với cùng kết quả.
 
 | Endpoint | Nội dung |
 |---|---|
-| `GET /api/review/next` | Mục đến hạn sớm nhất và số mục còn lại; `{ "card": null }` khi hết. Không kèm đáp án của câu hỏi |
+| `GET /api/review/next` | `{ "card", "remaining", "nextDueAt" }`: mục đến hạn sớm nhất và số mục còn lại. Khi hết, `card` là `null` và `nextDueAt` là lúc có mục tiếp theo. Không kèm đáp án của câu hỏi |
 | `POST /api/review/{cardId}/check` | `{ "selectedKey": "A" }` → đúng/sai, đáp án, giải thích. Chỉ dành cho câu hỏi |
 | `POST /api/review/{cardId}/rate` | `{ "rating": "again" \| "hard" \| "good" \| "easy", "selectedKey"?: "A", "expectedDueAt": "…" }` → `{ "dueAt": "…" }` |
-| `POST /api/review/vocab` | `{ "term", "meaningVi", "context" }` → `201`, hoặc `200` nếu từ đã có |
+| `POST /api/review/vocab` | `{ "term", "meaningVi", "context"?: string }` → `201`, hoặc `200` nếu từ đã có |
 | `DELETE /api/review/{cardId}` | `204` |
 
 - Với câu hỏi, `selectedKey` là bắt buộc khi đánh giá. Nếu sai, máy chủ ghi `again` bất kể `rating`.

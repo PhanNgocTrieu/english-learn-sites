@@ -10,9 +10,11 @@ import {
   questions,
   questionVersions,
   user,
+  type GlossaryEntry,
   type User,
 } from "../../db/schema";
 import { ApiError } from "../../lib/api-error";
+import { addWrongAnswers } from "../review/cards";
 import { gradeAnswer } from "./grading";
 import { answeredQuestions } from "./history";
 import { selectItems } from "./selection";
@@ -20,6 +22,8 @@ import { selectItems } from "./selection";
 export const PRACTICE_COUNTS = [5, 10, 20] as const;
 
 export type AnswerResult = { isCorrect: boolean; correctKey: string; explanationVi: string };
+/** Kèm từ gợi ý để lưu, khi mọi câu của mục đã có kết quả. */
+export type ConfirmedAnswer = AnswerResult & { glossary: GlossaryEntry[] };
 
 /** Khóa dòng người dùng để hai yêu cầu bắt đầu cùng lúc chạy lần lượt. */
 export async function lockUser(tx: DbExecutor, userId: string) {
@@ -102,7 +106,7 @@ export async function confirmAnswer(
   position: number,
   selectedKey: string,
   now = new Date(),
-): Promise<AnswerResult> {
+): Promise<ConfirmedAnswer> {
   return db.transaction(async (tx) => {
     const [attempt] = await tx
       .select()
@@ -111,18 +115,30 @@ export async function confirmAnswer(
       .for("update");
     if (!attempt) throw new ApiError("not_found");
     const [row] = await tx
-      .select({ answer: attemptQuestions, question: questionVersions })
+      .select({ answer: attemptQuestions, question: questionVersions, glossary: itemVersions.glossary })
       .from(attemptQuestions)
       .innerJoin(questionVersions, eq(questionVersions.id, attemptQuestions.questionVersionId))
+      .innerJoin(itemVersions, eq(itemVersions.id, questionVersions.itemVersionId))
       .where(and(eq(attemptQuestions.attemptId, attemptId), eq(attemptQuestions.position, position)));
     if (!row) throw new ApiError("not_found");
 
     const { answer, question } = row;
-    const result = (isCorrect: boolean) => ({
-      isCorrect,
-      correctKey: question.correctKey,
-      explanationVi: question.explanationVi,
-    });
+    const result = async (isCorrect: boolean) => {
+      const [open] = await tx
+        .select({ position: attemptQuestions.position })
+        .from(attemptQuestions)
+        .innerJoin(questionVersions, eq(questionVersions.id, attemptQuestions.questionVersionId))
+        .where(
+          and(
+            eq(attemptQuestions.attemptId, attemptId),
+            eq(questionVersions.itemVersionId, question.itemVersionId),
+            isNull(attemptQuestions.confirmedAt),
+          ),
+        )
+        .limit(1);
+      const { correctKey, explanationVi } = question;
+      return { isCorrect, correctKey, explanationVi, glossary: open ? [] : row.glossary };
+    };
     if (answer.confirmedAt) return result(answer.isCorrect === true);
     if (attempt.status !== "in_progress") throw new ApiError("already_submitted", "Lượt luyện này đã dừng.");
     if (!question.choices.some(({ key }) => key === selectedKey)) throw new ApiError("invalid_input");
@@ -132,6 +148,7 @@ export async function confirmAnswer(
       .update(attemptQuestions)
       .set({ selectedKey, selectedAt: now, confirmedAt: now, isCorrect })
       .where(and(eq(attemptQuestions.attemptId, attemptId), eq(attemptQuestions.position, position)));
+    if (!isCorrect) await addWrongAnswers(tx, learner.id, [question.questionId], now);
     const remaining = await tx.$count(
       attemptQuestions,
       and(eq(attemptQuestions.attemptId, attemptId), isNull(attemptQuestions.confirmedAt)),

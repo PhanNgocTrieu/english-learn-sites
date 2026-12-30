@@ -125,16 +125,16 @@
 
 **Independent Test**: Trả lời sai một câu, lưu một từ; cả hai xuất hiện khi đến hạn và lịch đổi theo mức độ nhớ.
 
-- [ ] T064 [P] [US4] Viết test lịch ôn với đồng hồ giả trong `tests/unit/review-scheduler.test.ts`: mục mới đến hạn sau 1 ngày, Quên quay lại sớm hơn Nhớ, lưu và đọc lại trạng thái không đổi kết quả
-- [ ] T065 [P] [US4] Viết test danh sách ôn trong `tests/integration/review-cards.test.ts`: không trùng, sai lại ghi Quên, câu trống không vào, mục bị gỡ bị ẩn, đánh giá hai lần, trả lời sai luôn là Quên
-- [ ] T066 [US4] Tạo bảng ôn tập và migration trong `src/db/schema/review.ts`. Ràng buộc: `data-model.md` `review_cards.kind`, `data-model.md` `review_cards.question_id`, `data-model.md` `review_cards.term`, `data-model.md` `review_cards.due_at`, `data-model.md` `review_logs.rating`.
-- [ ] T067 [US4] Bọc `ts-fsrs` trong `src/modules/review/scheduler.ts`
-- [ ] T068 [US4] Viết thêm câu sai, lưu từ, lấy mục đến hạn, đánh giá và xóa trong `src/modules/review/cards.ts`
-- [ ] T069 [US4] Gọi thêm câu sai khi xác nhận trong `src/modules/attempts/practice.ts` và khi chốt bài trong `src/modules/attempts/mock.ts`, cùng transaction
-- [ ] T070 [US4] Viết các API ôn tập trong `src/app/api/review/`
-- [ ] T071 [US4] Tạo phần lưu từ, gợi ý nghĩa từ glossary, trong `src/components/review/save-word.tsx`; gắn vào phần giải thích và xem lại
-- [ ] T072 [US4] Tạo phiên ôn tập và danh sách mục ôn trong `src/app/(learner)/review/page.tsx` và `src/app/(learner)/review/items/page.tsx`
-- [ ] T073 [US4] Viết luồng ôn tập trong `tests/e2e/review.spec.ts`, gồm bàn phím và 360px
+- [X] T064 [P] [US4] Viết test lịch ôn với đồng hồ giả trong `tests/unit/review-scheduler.test.ts`: mục mới đến hạn sau 1 ngày, Quên quay lại sớm hơn Nhớ, lưu và đọc lại trạng thái không đổi kết quả
+- [X] T065 [P] [US4] Viết test danh sách ôn trong `tests/integration/review-cards.test.ts`: không trùng, sai lại ghi Quên, câu trống không vào, mục bị gỡ bị ẩn, đánh giá hai lần, trả lời sai luôn là Quên
+- [X] T066 [US4] Tạo bảng ôn tập và migration trong `src/db/schema/review.ts`. Ràng buộc: `data-model.md` `review_cards.kind`, `data-model.md` `review_cards.question_id`, `data-model.md` `review_cards.term`, `data-model.md` `review_cards.due_at`, `data-model.md` `review_logs.rating`.
+- [X] T067 [US4] Bọc `ts-fsrs` trong `src/modules/review/scheduler.ts`
+- [X] T068 [US4] Viết thêm câu sai, lưu từ, lấy mục đến hạn, đánh giá và xóa trong `src/modules/review/cards.ts`
+- [X] T069 [US4] Gọi thêm câu sai khi xác nhận trong `src/modules/attempts/practice.ts` và khi chốt bài trong `src/modules/attempts/mock.ts`, cùng transaction
+- [X] T070 [US4] Viết các API ôn tập trong `src/app/api/review/`
+- [X] T071 [US4] Tạo phần lưu từ, gợi ý nghĩa từ glossary, trong `src/components/review/save-word.tsx`; gắn vào phần giải thích và xem lại
+- [X] T072 [US4] Tạo phiên ôn tập và danh sách mục ôn trong `src/app/(learner)/review/page.tsx` và `src/app/(learner)/review/items/page.tsx`
+- [X] T073 [US4] Viết luồng ôn tập trong `tests/e2e/review.spec.ts`, gồm bàn phím và 360px
 
 **Dừng để chủ dự án xem**: làm sai một câu, lưu một từ và ôn thử.
 

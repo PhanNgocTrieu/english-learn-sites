@@ -44,6 +44,7 @@ test("làm hết một lượt: chấm từng câu rồi tự hoàn thành", asy
     isCorrect: true,
     correctKey: "A",
     explanationVi: "“By” chỉ hạn chót.",
+    glossary: [{ term: "submit", meaningVi: "nộp" }],
   });
   expect(await confirmAnswer(db, learner, attemptId, 2, "B")).toMatchObject({ isCorrect: false, correctKey: "A" });
   expect(await statusOf(attemptId)).toBe("in_progress");

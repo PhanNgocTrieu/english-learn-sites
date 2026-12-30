@@ -3,13 +3,13 @@
 import { useState, type ReactNode } from "react";
 import { Attribution } from "@/components/content/attribution";
 import { PassageView } from "@/components/content/passage-view";
-import type { ItemView } from "@/modules/attempts/view";
+import type { ItemContext } from "@/modules/attempts/view";
 
 /**
  * Desktop: bài đọc bên trái, câu hỏi bên phải. Điện thoại: chuyển qua lại giữa hai phần.
  * Đặt `key` theo mục để mỗi bài đọc mới mở ở phần bài đọc.
  */
-export function QuestionLayout({ item, children }: { item: ItemView; children: ReactNode }) {
+export function QuestionLayout({ item, children }: { item: ItemContext; children: ReactNode }) {
   const [view, setView] = useState<"passage" | "question">("passage");
   if (item.passages.length === 0) {
     return (

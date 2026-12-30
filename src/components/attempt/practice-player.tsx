@@ -3,11 +3,13 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AnsweredChoices } from "@/components/content/answered-choices";
+import { SaveWord } from "@/components/review/save-word";
+import { wordSources } from "@/components/review/word-sources";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { AnswerQueue, browserStorage } from "@/lib/answer-queue";
 import { callApi } from "@/lib/api-client";
-import type { AnswerResult } from "@/modules/attempts/practice";
+import type { ConfirmedAnswer } from "@/modules/attempts/practice";
 import type { AttemptView } from "@/modules/attempts/view";
 import { ChoicePicker } from "./choice-picker";
 import { QuestionLayout } from "./question-layout";
@@ -16,7 +18,7 @@ import { questionTitle } from "./question-title";
 
 const RETRY_MS = 5_000;
 
-type Result = AnswerResult & { selectedKey: string };
+type Result = ConfirmedAnswer & { selectedKey: string };
 
 export function PracticePlayer({ attempt, notice }: { attempt: AttemptView; notice?: string }) {
   const router = useRouter();
@@ -31,7 +33,7 @@ export function PracticePlayer({ attempt, notice }: { attempt: AttemptView; noti
   const [queue] = useState(
     () =>
       new AnswerQueue<string>(attempt.id, browserStorage, async (position, selectedKey) => {
-        const response = await callApi<AnswerResult>("PUT", `/api/attempts/${attempt.id}/questions/${position}`, {
+        const response = await callApi<ConfirmedAnswer>("PUT", `/api/attempts/${attempt.id}/questions/${position}`, {
           selectedKey,
         });
         if (response.status === "unreachable") return "retry";
@@ -183,8 +185,12 @@ export function PracticePlayer({ attempt, notice }: { attempt: AttemptView; noti
           </Button>
         )}
         {result && (
-          <div className="mt-3">
-            <ReportButton key={question.position} attemptId={attempt.id} position={question.position} />
+          <div key={question.position} className="mt-3">
+            <SaveWord
+              glossary={result.glossary}
+              texts={wordSources(item, ({ position, correctKey }) => results[position]?.correctKey ?? correctKey)}
+            />
+            <ReportButton attemptId={attempt.id} position={question.position} />
           </div>
         )}
       </QuestionLayout>

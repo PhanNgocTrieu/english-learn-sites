@@ -77,7 +77,8 @@ draft ──duyệt──> approved ──xuất bản──> published ──g�
 | `review_cards` | `id`, `user_id`, `kind` (`question`, `vocab`), `question_id?`, `term?`, `meaning_vi?`, `context?`, `fsrs_state` (JSON), `due_at` |
 | `review_logs` | `id`, `card_id`, `rating`, `reviewed_at`, `fsrs_log` (JSON) |
 
-- `(user_id, question_id)` là duy nhất. Từ vựng duy nhất theo người học và từ đã chuẩn hóa.
+- `(user_id, question_id)` là duy nhất. Từ vựng duy nhất theo người học và từ đã chuẩn hóa. `term` 1–100 ký tự, `meaning_vi` 1–300, `context` tối đa 500.
+- Câu sai lại khi luyện hoặc thi được hoãn ít nhất 1 ngày, vì người học vừa đọc giải thích.
 - Thẻ câu hỏi dùng phiên bản đang xuất bản. Mục đã gỡ thì thẻ bị ẩn, và hiện lại nếu mục được xuất bản lại.
 
 ## Khác

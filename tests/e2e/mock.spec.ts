@@ -37,7 +37,7 @@ test("thiếu nội dung thì không tạo được đề đầy đủ", async (
   await expectAccessible();
 });
 
-test("thi, đánh dấu, dùng bảng câu, tải lại, nộp và xem lại", async ({ page, learnerId, expectAccessible }, { project }) => {
+test("thi, đánh dấu, dùng bảng câu, tải lại, nộp và xem lại", async ({ page, learnerId, expectAccessible }) => {
   await openForm(page, learnerId);
   await expect(page.getByRole("timer")).toHaveText(/^3[67]:\d\d$/);
   await page.getByRole("radio", { name: /^A/ }).check();

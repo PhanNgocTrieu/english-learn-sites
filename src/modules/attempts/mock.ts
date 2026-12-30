@@ -11,6 +11,7 @@ import {
 } from "../../db/schema";
 import { ApiError } from "../../lib/api-error";
 import { getReadyVersions } from "../exams/forms";
+import { addWrongAnswers } from "../review/cards";
 import { gradeAnswer } from "./grading";
 import { addQuestions, lockUser } from "./practice";
 import { summarizeAttempt, type AttemptResult } from "./summary";
@@ -23,6 +24,7 @@ async function finalize(tx: DbExecutor, attempt: Attempt, now: Date): Promise<vo
   const rows = await tx
     .select({
       position: attemptQuestions.position,
+      questionId: questionVersions.questionId,
       selectedKey: attemptQuestions.selectedKey,
       correctKey: questionVersions.correctKey,
     })
@@ -30,6 +32,8 @@ async function finalize(tx: DbExecutor, attempt: Attempt, now: Date): Promise<vo
     .innerJoin(questionVersions, eq(questionVersions.id, attemptQuestions.questionVersionId))
     .where(eq(attemptQuestions.attemptId, attempt.id));
   const correct = rows.filter((row) => gradeAnswer(row, row.selectedKey)).map(({ position }) => position);
+  // Câu bỏ trống không vào danh sách ôn.
+  const wrong = rows.filter(({ position, selectedKey }) => selectedKey !== null && !correct.includes(position));
 
   await tx.update(attemptQuestions).set({ isCorrect: false }).where(eq(attemptQuestions.attemptId, attempt.id));
   if (correct.length > 0) {
@@ -40,6 +44,7 @@ async function finalize(tx: DbExecutor, attempt: Attempt, now: Date): Promise<vo
   }
   const submittedAt = now < attempt.deadlineAt! ? now : attempt.deadlineAt!;
   await tx.update(attempts).set({ status: "submitted", submittedAt }).where(eq(attempts.id, attempt.id));
+  await addWrongAnswers(tx, attempt.userId, wrong.map(({ questionId }) => questionId), submittedAt);
 }
 
 async function lockAttempt(tx: DbExecutor, learner: User, attemptId: string): Promise<Attempt> {
