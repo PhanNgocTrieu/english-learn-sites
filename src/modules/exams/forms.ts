@@ -202,6 +202,6 @@ export async function listBlueprints(db: DbExecutor) {
       durationSeconds: examBlueprints.durationSeconds,
     })
     .from(examBlueprints)
-    .innerJoin(exams, eq(exams.id, examBlueprints.examId))
+    .innerJoin(exams, and(eq(exams.id, examBlueprints.examId), eq(exams.enabled, true)))
     .orderBy(asc(exams.name), desc(examBlueprints.durationSeconds));
 }

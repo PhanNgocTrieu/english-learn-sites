@@ -1,27 +1,13 @@
 import type { Page } from "@playwright/test";
 import { and, eq } from "drizzle-orm";
-import { attempts, testForms } from "../../src/db/schema";
-import { expect, signInAs, switchToAdmin, test } from "./fixtures";
+import { attempts } from "../../src/db/schema";
+import { expect, switchToAdmin, test } from "./fixtures";
 import { db, openQuestion } from "./learner";
 
-test.describe.configure({ mode: "serial" });
-
-/** Quản trị viên tạo và mở một đề, rồi người học bắt đầu thi. */
-async function openForm(page: Page, learnerId: string) {
-  await db.update(testForms).set({ status: "withdrawn" });
-  await page.context().clearCookies();
-  await switchToAdmin(page);
-  await page.getByRole("link", { name: "Đề thi" }).click();
-  await page.getByRole("button", { name: /Đề rút gọn \(/ }).click();
-  await page.getByRole("button", { name: /^Mở đề: Đề rút gọn/ }).first().click();
-  await expect(page.getByRole("button", { name: /^Đóng đề: Đề rút gọn/ })).toBeVisible();
-  await signInAs(page.context(), learnerId);
-  await startForm(page);
-}
-
+/** Bắt đầu đề rút gọn đã được tạo sẵn trong prepare.ts. */
 async function startForm(page: Page) {
   await page.goto("/mock");
-  await page.getByRole("button", { name: /^Bắt đầu Đề rút gọn/ }).click();
+  await page.getByRole("button", { name: "Bắt đầu Đề rút gọn 1", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Câu 1", exact: true })).toBeVisible();
 }
 
@@ -37,8 +23,19 @@ test("thiếu nội dung thì không tạo được đề đầy đủ", async (
   await expectAccessible();
 });
 
-test("thi, đánh dấu, dùng bảng câu, tải lại, nộp và xem lại", async ({ page, learnerId, expectAccessible }) => {
-  await openForm(page, learnerId);
+test("quản trị viên tạo, mở rồi đóng một đề", async ({ page, expectAccessible }, { project }) => {
+  test.skip(project.name === "mobile", "Tạo đề đổi dữ liệu chung; bố cục 360px đã được kiểm tra ở test trên.");
+  await switchToAdmin(page);
+  await page.getByRole("link", { name: "Đề thi" }).click();
+  await page.getByRole("button", { name: /Đề rút gọn \(/ }).click();
+  await page.getByRole("button", { name: "Mở đề: Đề rút gọn 2" }).click();
+  await expectAccessible();
+  await page.getByRole("button", { name: "Đóng đề: Đề rút gọn 2" }).click();
+  await expect(page.getByRole("listitem").filter({ hasText: "Đề rút gọn 2" })).toContainText("Đã đóng");
+});
+
+test("thi, đánh dấu, dùng bảng câu, tải lại, nộp và xem lại", async ({ page, expectAccessible }) => {
+  await startForm(page);
   await expect(page.getByRole("timer")).toHaveText(/^3[67]:\d\d$/);
   await page.getByRole("radio", { name: /^A/ }).check();
   await expect(page.getByText("Đã lưu", { exact: true })).toBeVisible();
@@ -74,8 +71,8 @@ test("thi, đánh dấu, dùng bảng câu, tải lại, nộp và xem lại", a
   await expectAccessible();
 });
 
-test("chọn đáp án và chuyển câu bằng bàn phím", async ({ page, learnerId }) => {
-  await openForm(page, learnerId);
+test("chọn đáp án và chuyển câu bằng bàn phím", async ({ page }) => {
+  await startForm(page);
   await page.getByRole("radio", { name: /^A/ }).focus();
   await page.keyboard.press("Space");
   await page.getByRole("button", { name: "Câu sau" }).focus();
@@ -88,7 +85,7 @@ test("chọn đáp án và chuyển câu bằng bàn phím", async ({ page, lear
 });
 
 test("hết giờ thì tự nộp, kể cả khi đã đóng trang", async ({ page, learnerId }) => {
-  await openForm(page, learnerId);
+  await startForm(page);
   await page.getByRole("radio", { name: /^A/ }).check();
   await expect(page.getByText("Đã lưu", { exact: true })).toBeVisible();
   const { id } = await currentAttempt(learnerId);
@@ -107,8 +104,8 @@ test("hết giờ thì tự nộp, kể cả khi đã đóng trang", async ({ pa
   expect((await db.select().from(attempts).where(eq(attempts.id, second.id)))[0]!.submittedAt).toEqual(deadlineAt);
 });
 
-test("mất mạng giữa bài: giữ lựa chọn rồi tự gửi", async ({ page, learnerId, context }) => {
-  await openForm(page, learnerId);
+test("mất mạng giữa bài: giữ lựa chọn rồi tự gửi", async ({ page, context }) => {
+  await startForm(page);
   await context.setOffline(true);
   await page.getByRole("radio", { name: /^A/ }).check();
   await expect(page.getByText("Chưa lưu được", { exact: true })).toBeVisible();
@@ -118,8 +115,8 @@ test("mất mạng giữa bài: giữ lựa chọn rồi tự gửi", async ({ p
   await expect(page.getByRole("radio", { name: /^A/ })).toBeChecked();
 });
 
-test("hai thiết bị thấy cùng một bài và lựa chọn mới nhất", async ({ page, learnerId, context }) => {
-  await openForm(page, learnerId);
+test("hai thiết bị thấy cùng một bài và lựa chọn mới nhất", async ({ page, context }) => {
+  await startForm(page);
   const other = await context.newPage();
   await other.goto(page.url());
   await page.getByRole("radio", { name: /^A/ }).check();

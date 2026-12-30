@@ -144,23 +144,23 @@
 
 **Independent Test**: Với lịch sử có sẵn, kiểm tra gợi ý tiếp theo và tỉ lệ đúng theo part.
 
-- [ ] T074 [P] [US5] Viết test tiến độ và gợi ý trong `tests/integration/progress.test.ts`: chưa có dữ liệu, bằng điểm, câu trống, lượt bị thay, có mục đến hạn
-- [ ] T075 [US5] Tạo bảng mục tiêu và migration trong `src/db/schema/goals.ts`, lưu mục tiêu trong `src/modules/progress/goals.ts`. Ràng buộc: `data-model.md` `goals.target_score`, `data-model.md` `goals.exam_date`, `data-model.md` `goals.skipped_at`.
-- [ ] T076 [US5] Viết thống kê và chọn việc tiếp theo trong `src/modules/progress/stats.ts` và `src/modules/progress/next-action.ts`
-- [ ] T077 [US5] Tạo trang đặt mục tiêu, bỏ qua được, trong `src/app/(learner)/goal/page.tsx`
-- [ ] T078 [US5] Tạo trang Học với đúng một hành động chính trong `src/app/(learner)/page.tsx`
-- [ ] T079 [P] [US5] Tạo trang tiến độ trong `src/app/(learner)/progress/page.tsx`
-- [ ] T080 [US5] Viết luồng mục tiêu, gợi ý và tiến độ trong `tests/e2e/progress.spec.ts`
+- [X] T074 [P] [US5] Viết test tiến độ và gợi ý trong `tests/integration/progress.test.ts`: chưa có dữ liệu, bằng điểm, câu trống, lượt bị thay, có mục đến hạn
+- [X] T075 [US5] Tạo bảng mục tiêu và migration trong `src/db/schema/goals.ts`, lưu mục tiêu trong `src/modules/progress/goals.ts`. Ràng buộc: `data-model.md` `goals.target_score`, `data-model.md` `goals.exam_date`, `data-model.md` `goals.skipped_at`.
+- [X] T076 [US5] Viết thống kê và chọn việc tiếp theo trong `src/modules/progress/stats.ts` và `src/modules/progress/next-action.ts`
+- [X] T077 [US5] Tạo trang đặt mục tiêu, bỏ qua được, trong `src/app/(learner)/goal/page.tsx`
+- [X] T078 [US5] Tạo trang Học với đúng một hành động chính trong `src/app/(learner)/page.tsx`
+- [X] T079 [P] [US5] Tạo trang tiến độ trong `src/app/(learner)/progress/page.tsx`
+- [X] T080 [US5] Viết luồng mục tiêu, gợi ý và tiến độ trong `tests/e2e/progress.spec.ts`
 
 **Dừng để chủ dự án xem**: đặt mục tiêu và xem trang Học, Tiến độ.
 
 ## Phase 9: Hoàn thiện, chưa gồm đăng nhập
 
-- [ ] T081 [P] Viết cấu hình VSTEP Đọc (4 bài, 40 câu, 60 phút, mặc định tắt) trong `config/exams/vstep-reading.json` và nội dung giả để kiểm thử trong `tests/fixtures/vstep-reading.json`. Ràng buộc: `data-model.md` `exams.enabled`.
-- [ ] T082 Viết test làm đề VSTEP mà số liệu TOEIC không đổi trong `tests/integration/vstep.test.ts`
-- [ ] T083 Chạy axe trên mọi trang, kiểm tra bàn phím và 360px trong `tests/e2e/accessibility.spec.ts`; sửa các lỗi tìm thấy
-- [ ] T084 [P] Viết hướng dẫn chạy dự án trong `README.md`
-- [ ] T085 Chạy các kịch bản trong `specs/001-toeic-reading-prep/quickstart.md`, trừ 4b và 16; ghi kết quả vào `specs/001-toeic-reading-prep/checklists/quickstart-results.md`
+- [X] T081 [P] Viết cấu hình VSTEP Đọc (4 bài, 40 câu, 60 phút, mặc định tắt) trong `config/exams/vstep-reading.json` và nội dung giả để kiểm thử trong `tests/fixtures/vstep-reading.json`. Ràng buộc: `data-model.md` `exams.enabled`.
+- [X] T082 Viết test làm đề VSTEP mà số liệu TOEIC không đổi trong `tests/integration/vstep.test.ts`
+- [X] T083 Chạy axe trên mọi trang, kiểm tra bàn phím và 360px trong `tests/e2e/accessibility.spec.ts`; sửa các lỗi tìm thấy
+- [X] T084 [P] Viết hướng dẫn chạy dự án trong `README.md`
+- [X] T085 Chạy các kịch bản trong `specs/001-toeic-reading-prep/quickstart.md`, trừ 4b và 16; ghi kết quả vào `specs/001-toeic-reading-prep/checklists/quickstart-results.md`
 
 **Dừng để chủ dự án xem**: toàn bộ phần học đã xong, vẫn chỉ chạy trên máy phát triển.
 

@@ -8,7 +8,7 @@ import { exams } from "@/db/schema";
 import { getCurrentUser } from "@/lib/current-user";
 
 const items: NavItem[] = [
-  { href: "/", label: "Học", icon: "learn" },
+  { href: "/", label: "Học", icon: "learn", also: ["/goal"] },
   { href: "/practice", label: "Luyện đề", icon: "practice", also: ["/mock", "/attempts"] },
   { href: "/review", label: "Ôn tập", icon: "review" },
   { href: "/progress", label: "Tiến độ", icon: "progress" },

@@ -107,7 +107,7 @@ export async function listParts(db: DbExecutor) {
       examName: exams.name,
     })
     .from(examParts)
-    .innerJoin(exams, eq(exams.id, examParts.examId))
+    .innerJoin(exams, and(eq(exams.id, examParts.examId), eq(exams.enabled, true)))
     .orderBy(asc(exams.name), asc(examParts.position));
 }
 

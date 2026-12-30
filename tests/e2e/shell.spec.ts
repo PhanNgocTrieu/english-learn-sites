@@ -39,9 +39,9 @@ test("dùng bàn phím để bỏ qua menu và chuyển trang", async ({ page })
   await expect(page.getByRole("link", { name: "Đến nội dung chính" })).toBeFocused();
   await page.keyboard.press("Enter");
   await page.keyboard.press("Tab");
-  await expect(page.getByRole("link", { name: "Luyện Part 5" })).toBeFocused();
+  await expect(page.getByRole("button", { name: /^Luyện Part 5/ })).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL("/practice");
+  await expect(page).toHaveURL(/\/attempts\//);
 });
 
 test("các thành phần giao diện đạt AA và hộp thoại dùng được bằng bàn phím", async ({ page, expectAccessible }) => {

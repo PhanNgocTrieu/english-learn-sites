@@ -1,10 +1,11 @@
 import { eq } from "drizzle-orm";
 import { createDatabase } from "../../src/db/client";
-import { itemVersions, user } from "../../src/db/schema";
+import { examBlueprints, itemVersions, user } from "../../src/db/schema";
 import { createLocalUsers, LOCAL_ADMIN_ID } from "../../src/lib/local-users";
 import { importContent } from "../../src/modules/content/import";
 import { approveVersion, publishVersion } from "../../src/modules/content/publishing";
 import { readExamConfigs, syncExam } from "../../src/modules/exams/config";
+import { createForm, publishForm } from "../../src/modules/exams/forms";
 import { clozeItem, importFile, readingItem, sentenceItem } from "../content-factory";
 import { recreateDatabase, testDatabaseUrl } from "../database";
 
@@ -29,4 +30,6 @@ for (const { id } of await db.select().from(itemVersions).where(eq(itemVersions.
   await approveVersion(db, id, admin!);
   await publishVersion(db, id, admin!);
 }
+const [short] = await db.select().from(examBlueprints).where(eq(examBlueprints.durationSeconds, 2250));
+await publishForm(db, admin!, await createForm(db, admin!, short!.id));
 await pool.end();

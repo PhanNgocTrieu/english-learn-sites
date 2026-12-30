@@ -1,0 +1,16 @@
+{
+  "id": "vstep-reading",
+  "name": "VSTEP Đọc",
+  "score": { "min": 0, "max": 10, "step": 0.5 },
+  "disclaimer": "Website này không thuộc Bộ Giáo dục và Đào tạo hoặc các đơn vị tổ chức thi VSTEP.",
+  "enabled": false,
+  "parts": [{ "code": "reading", "name": "Đọc hiểu", "format": "reading", "choiceCount": 4 }],
+  "blueprints": [
+    {
+      "code": "full",
+      "name": "Đề đầy đủ",
+      "durationSeconds": 3600,
+      "parts": [{ "part": "reading", "questionCount": 40, "itemCount": 4 }]
+    }
+  ]
+}

@@ -1,37 +1,14 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
-import { callApi, UNREACHABLE_MESSAGE } from "@/lib/api-client";
 import type { PracticePart } from "@/modules/attempts/practice";
+import { useStartPractice } from "./use-start-practice";
 
 export function PracticeStarter({ parts, counts }: { parts: PracticePart[]; counts: readonly number[] }) {
-  const router = useRouter();
   const [count, setCount] = useState(10);
-  const [starting, setStarting] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
-
-  async function start(partId: string, replaceExisting: boolean) {
-    setStarting(partId);
-    setError(null);
-    const response = await callApi<{ attemptId: string }>("POST", "/api/attempts", {
-      mode: "practice",
-      partId,
-      count,
-      replaceExisting,
-    });
-    if (response.status === "ok") {
-      router.push(`/attempts/${response.data.attemptId}?asked=${count}`);
-    } else if (response.status === "error" && response.code === "attempt_in_progress") {
-      // Lượt dở được mở ở tab hoặc thiết bị khác.
-      router.push(`/attempts/${String(response.data.attemptId)}`);
-    } else {
-      setError(response.status === "error" ? response.message : UNREACHABLE_MESSAGE);
-      setStarting(null);
-    }
-  }
+  const { start, starting, error } = useStartPractice();
 
   return (
     <>
@@ -78,7 +55,7 @@ export function PracticeStarter({ parts, counts }: { parts: PracticePart[]; coun
                 <Button
                   variant={part.current ? "secondary" : "primary"}
                   disabled={starting !== null}
-                  onClick={() => start(part.id, part.current !== null)}
+                  onClick={() => start(part.id, count, part.current !== null)}
                   aria-label={`${part.current ? "Bắt đầu lượt mới" : "Bắt đầu"} ${part.name}`}
                 >
                   {starting === part.id ? "Đang mở…" : part.current ? "Bắt đầu lượt mới" : "Bắt đầu"}

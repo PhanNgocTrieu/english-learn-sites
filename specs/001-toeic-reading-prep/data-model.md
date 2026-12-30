@@ -88,7 +88,7 @@ draft ──duyệt──> approved ──xuất bản──> published ──g�
 | `goals` | `user_id`, `exam_id`, `target_score?`, `exam_date?`, `skipped_at?`. Khóa chính `(user_id, exam_id)` |
 | `question_reports` | `id`, `question_version_id`, `user_id?`, `reason`, `note?`, `status` (`open`, `resolved`), `created_at` |
 
-`target_score` phải nằm trong thang và đúng bước điểm; `exam_date` không được ở quá khứ khi lưu.
+`target_score` phải nằm trong thang và đúng bước điểm; `exam_date` không được ở quá khứ khi lưu. Một dòng hoặc có ít nhất một trong hai giá trị, hoặc có `skipped_at`.
 
 ## Xóa tài khoản (bước đăng nhập)
 

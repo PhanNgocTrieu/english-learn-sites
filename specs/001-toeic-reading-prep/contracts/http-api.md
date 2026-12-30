@@ -33,7 +33,7 @@ Trả về chế độ, trạng thái, `serverNow`, `deadlineAt`, các mục và
 ### `PUT /api/attempts/{id}/questions/{position}`
 
 - Thi thử: `{ "selectedKey": "B", "marked": true, "ageMs": 0 }`. Mỗi trường là tùy chọn; `selectedKey: null` để bỏ chọn. → `200 { "saved": true, "selectedKey": "B", "marked": true }`, là giá trị máy chủ đang giữ và có thể mới hơn giá trị vừa gửi.
-- Luyện tập: `{ "selectedKey": "B" }` là xác nhận. → `200 { "isCorrect": false, "correctKey": "A", "explanationVi": "…" }`. Gửi lại nhận đúng kết quả đầu tiên. Xác nhận câu cuối thì lượt tự hoàn thành.
+- Luyện tập: `{ "selectedKey": "B" }` là xác nhận. → `200 { "isCorrect": false, "correctKey": "A", "explanationVi": "…", "glossary": [] }`. `glossary` chỉ có nội dung khi mọi câu của mục đã được xác nhận. Gửi lại nhận đúng kết quả đầu tiên. Xác nhận câu cuối thì lượt tự hoàn thành.
 
 ### `POST /api/attempts/{id}/submit`
 
