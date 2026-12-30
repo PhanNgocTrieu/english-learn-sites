@@ -23,7 +23,7 @@ Bảng `user` có từ đầu: `id`, `name`, `email`, `email_verified`, `image?`
 |---|---|
 | `content_items` | `id`, `part_id`, `external_id?` (duy nhất), `created_at` |
 | `item_versions` | `id`, `item_id`, `version`, `status`, `passages` (JSON), `glossary` (JSON), `fingerprint`, thông tin nguồn, `reviewed_by`, `reviewed_at`, `published_at` |
-| `questions` | `id`, `item_id`, `position`. ID ổn định qua các phiên bản |
+| `questions` | `id`, `item_id`, `position`. ID ổn định qua các phiên bản; khi sửa, câu chỉ được thêm hoặc bớt ở cuối nhóm |
 | `question_versions` | `id`, `question_id`, `item_version_id`, `stem`, `choices` (JSON), `correct_key`, `explanation_vi` |
 
 Thông tin nguồn: `origin` (`ai_draft`, `curated`, `adapted`), `source_name`, `source_url?`, `license`, `attribution_required`, `attribution_text?`.

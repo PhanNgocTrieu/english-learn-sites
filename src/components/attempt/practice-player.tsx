@@ -11,6 +11,7 @@ import type { AnswerResult } from "@/modules/attempts/practice";
 import type { AttemptView } from "@/modules/attempts/view";
 import { ChoicePicker } from "./choice-picker";
 import { QuestionLayout } from "./question-layout";
+import { ReportButton } from "./report-button";
 import { questionTitle } from "./question-title";
 
 const RETRY_MS = 5_000;
@@ -180,6 +181,11 @@ export function PracticePlayer({ attempt, notice }: { attempt: AttemptView; noti
           <Button ref={nextButton} onClick={next} className="mt-5">
             {isLast ? "Xem kết quả" : "Câu tiếp theo"}
           </Button>
+        )}
+        {result && (
+          <div className="mt-3">
+            <ReportButton key={question.position} attemptId={attempt.id} position={question.position} />
+          </div>
         )}
       </QuestionLayout>
     </>

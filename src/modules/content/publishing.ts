@@ -16,7 +16,7 @@ export class ContentError extends Error {
   }
 }
 
-function assertAdmin(actor: User) {
+export function assertAdmin(actor: User) {
   if (actor.role !== "admin") throw new ApiError("forbidden");
 }
 

@@ -2,10 +2,11 @@ import { Attribution } from "@/components/content/attribution";
 import { PassageView } from "@/components/content/passage-view";
 import { QuestionAnswer } from "@/components/content/question-answer";
 import type { ItemView } from "@/modules/attempts/view";
+import { ReportButton } from "./report-button";
 import { questionTitle } from "./question-title";
 
 /** Xem lại các câu đã có kết quả, kèm bài đọc và giải thích. */
-export function AttemptReview({ items }: { items: ItemView[] }) {
+export function AttemptReview({ attemptId, items }: { attemptId: string; items: ItemView[] }) {
   return (
     <div className="divide-y divide-line">
       {items.map((item) => (
@@ -27,7 +28,9 @@ export function AttemptReview({ items }: { items: ItemView[] }) {
                 title={questionTitle(item, index)}
                 question={{ ...question, correctKey, explanationVi: explanationVi ?? "" }}
                 selectedKey={question.selectedKey}
-              />
+              >
+                <ReportButton attemptId={attemptId} position={question.position} />
+              </QuestionAnswer>
             ),
           )}
           <Attribution attribution={item.attribution} />

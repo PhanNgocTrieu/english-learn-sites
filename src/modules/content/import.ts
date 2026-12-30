@@ -2,8 +2,9 @@ import { randomUUID } from "node:crypto";
 import { eq, inArray } from "drizzle-orm";
 import { z } from "zod";
 import type { Database } from "../../db/client";
-import { contentItems, examParts, itemVersions, questions, questionVersions } from "../../db/schema";
+import { contentItems, examParts, itemVersions, questions } from "../../db/schema";
 import { ApiError } from "../../lib/api-error";
+import { insertQuestionVersions, versionColumns } from "./storage";
 import {
   describeIssue,
   findMissingForApproval,
@@ -118,37 +119,18 @@ export async function importContent(db: Database, text: string): Promise<ImportR
 
       const rows = accepted.map((item) => ({ ...item, itemId: randomUUID(), versionId: randomUUID() }));
       const questionRows = rows.flatMap(({ itemId, versionId, content }) =>
-        content.questions.map((question, position) => ({ ...question, id: randomUUID(), itemId, versionId, position })),
+        content.questions.map((question, position) => ({ question, id: randomUUID(), itemId, versionId, position })),
       );
       await tx
         .insert(contentItems)
         .values(rows.map(({ itemId, partId, externalId }) => ({ id: itemId, partId, externalId })));
-      await tx.insert(itemVersions).values(
-        rows.map(({ itemId, versionId, content: { passages, glossary, source }, fingerprint }) => ({
-          id: versionId,
-          itemId,
-          version: 1,
-          passages,
-          glossary,
-          fingerprint,
-          origin: source.origin,
-          sourceName: source.name,
-          sourceUrl: source.url,
-          license: source.license,
-          attributionRequired: source.attributionRequired,
-          attributionText: source.attributionText,
-        })),
-      );
+      await tx
+        .insert(itemVersions)
+        .values(rows.map(({ itemId, versionId, content }) => ({ id: versionId, itemId, version: 1, ...versionColumns(content) })));
       await tx.insert(questions).values(questionRows.map(({ id, itemId, position }) => ({ id, itemId, position })));
-      await tx.insert(questionVersions).values(
-        questionRows.map(({ id, versionId, stem, choices, correctKey, explanationVi }) => ({
-          questionId: id,
-          itemVersionId: versionId,
-          stem,
-          choices,
-          correctKey,
-          explanationVi,
-        })),
+      await insertQuestionVersions(
+        tx,
+        questionRows.map(({ id, versionId, question }) => ({ questionId: id, itemVersionId: versionId, question })),
       );
     }
 

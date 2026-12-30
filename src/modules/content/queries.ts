@@ -98,7 +98,14 @@ export async function listVersionsForAdmin(db: DbExecutor, filter: AdminFilter) 
 
 export async function listParts(db: DbExecutor) {
   return db
-    .select({ id: examParts.id, name: examParts.name, examName: exams.name })
+    .select({
+      id: examParts.id,
+      code: examParts.code,
+      name: examParts.name,
+      format: examParts.format,
+      choiceCount: examParts.choiceCount,
+      examName: exams.name,
+    })
     .from(examParts)
     .innerJoin(exams, eq(exams.id, examParts.examId))
     .orderBy(asc(exams.name), asc(examParts.position));
@@ -120,7 +127,17 @@ export async function getItemForAdmin(db: DbExecutor, itemId: string) {
     .where(eq(itemVersions.itemId, itemId))
     .orderBy(desc(itemVersions.version))
     .limit(1);
-  return row ? { ...row, content: await getVersionContent(db, row.version) } : null;
+  if (!row) return null;
+  const [published] = await db
+    .select({ version: itemVersions.version })
+    .from(itemVersions)
+    .where(and(eq(itemVersions.itemId, itemId), eq(itemVersions.status, "published")));
+  return {
+    ...row,
+    content: await getVersionContent(db, row.version),
+    /** Số phiên bản mà người học đang thấy, nếu có. */
+    publishedVersion: published?.version ?? null,
+  };
 }
 
 /** Bản nháp đứng sau mục đang xem, theo thứ tự của danh sách; hết thì quay lại đầu. */

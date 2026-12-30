@@ -17,7 +17,7 @@ export function PracticeSummary({ attempt }: { attempt: AttemptView }) {
       )}
       <ButtonLink href="/practice">Luyện lượt khác</ButtonLink>
       <h2 className="mt-12 mb-6 text-xl font-semibold">Xem lại từng câu</h2>
-      <AttemptReview items={attempt.items} />
+      <AttemptReview attemptId={attempt.id} items={attempt.items} />
     </>
   );
 }

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { z } from "zod";
 import { ORIGIN_LABELS } from "@/components/admin/labels";
 import { ReviewActions } from "@/components/admin/review-actions";
 import { StatusBadge } from "@/components/admin/status-badge";
+import { WithdrawButton } from "@/components/admin/withdraw-button";
 import { Attribution } from "@/components/content/attribution";
 import { PassageView } from "@/components/content/passage-view";
 import { QuestionAnswer } from "@/components/content/question-answer";
@@ -13,25 +13,21 @@ import { ButtonLink } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { getDb } from "@/db/client";
 import { requireAdminPage } from "@/lib/current-user";
+import { formatDateTime } from "@/lib/format";
+import { idParam } from "@/lib/request";
 import { findNextDraft, getItemForAdmin } from "@/modules/content/queries";
 import { findMissingForApproval } from "@/modules/content/validation";
 
 export const metadata: Metadata = { title: "Xem và duyệt" };
 
-const dateTime = new Intl.DateTimeFormat("vi-VN", {
-  dateStyle: "short",
-  timeStyle: "short",
-  timeZone: "Asia/Ho_Chi_Minh",
-});
-
 export default async function ItemPage({ params }: PageProps<"/admin/content/[itemId]">) {
   await requireAdminPage();
   const { itemId } = await params;
-  if (!z.uuid().safeParse(itemId).success) notFound();
+  if (!idParam.safeParse(itemId).success) notFound();
   const item = await getItemForAdmin(getDb(), itemId);
   if (!item) notFound();
 
-  const { version, content, part, externalId, reviewerName } = item;
+  const { version, content, part, externalId, reviewerName, publishedVersion } = item;
   const { source } = content;
   const missing = version.status === "draft" ? findMissingForApproval(content) : [];
   const nextDraft = await findNextDraft(getDb(), itemId);
@@ -43,7 +39,7 @@ export default async function ItemPage({ params }: PageProps<"/admin/content/[it
     ["Giấy phép", source.license ?? "chưa có"],
   ];
   if (source.url) facts.push(["Liên kết", <a key="url" href={source.url} rel="noreferrer" className="break-all text-accent underline">{source.url}</a>]);
-  if (version.reviewedAt) facts.push(["Người duyệt", `${reviewerName}, ${dateTime.format(version.reviewedAt)}`]);
+  if (version.reviewedAt) facts.push(["Người duyệt", `${reviewerName}, ${formatDateTime(version.reviewedAt)}`]);
 
   return (
     <>
@@ -88,6 +84,9 @@ export default async function ItemPage({ params }: PageProps<"/admin/content/[it
             <StatusBadge status={version.status} />
             <span className="text-sm text-muted">Phiên bản {version.version}</span>
           </div>
+          {publishedVersion !== null && publishedVersion !== version.version && (
+            <p>Người học đang thấy phiên bản {publishedVersion}.</p>
+          )}
           <dl className="grid gap-3">
             {facts.map(([name, value]) => (
               <div key={name}>
@@ -106,6 +105,12 @@ export default async function ItemPage({ params }: PageProps<"/admin/content/[it
             </Notice>
           )}
           <ReviewActions key={version.id + version.status} versionId={version.id} status={version.status} />
+          {version.status !== "approved" && (
+            <ButtonLink href={`/admin/content/${itemId}/edit`} variant="secondary" className="justify-self-start">
+              Sửa
+            </ButtonLink>
+          )}
+          {publishedVersion !== null && <WithdrawButton itemId={itemId} />}
           {nextDraft && (
             <ButtonLink href={`/admin/content/${nextDraft}`} variant="secondary" className="justify-self-start">
               Bản nháp tiếp theo

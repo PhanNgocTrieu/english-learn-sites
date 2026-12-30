@@ -89,13 +89,13 @@
 
 **Independent Test**: Sửa và gỡ một mục đã có người làm; lượt mới thay đổi, lịch sử giữ nguyên.
 
-- [ ] T046 [P] [US2] Viết test phiên bản trong `tests/integration/content-versions.test.ts`: sửa bản đã xuất bản, bản mới thay bản cũ, gỡ, lịch sử giữ nguyên, tối đa một bản đang soạn
-- [ ] T047 [P] [US2] Viết test báo lỗi trong `tests/integration/question-reports.test.ts`: chỉ chủ lượt làm gửi được, chỉ quản trị viên xem được
-- [ ] T048 [US2] Viết tạo, sửa, tạo phiên bản mới và gỡ trong `src/modules/content/editing.ts`
-- [ ] T049 [US2] Tạo biểu mẫu soạn và sửa trong `src/components/admin/item-editor.tsx` và `src/app/admin/content/new/page.tsx`; nối vào `src/app/admin/content/[itemId]/page.tsx`
-- [ ] T050 [US2] Tạo bảng báo lỗi và migration trong `src/db/schema/reports.ts`. Ràng buộc: `data-model.md` `question_reports.reason`, `data-model.md` `question_reports.note`, `data-model.md` `question_reports.status`, `data-model.md` `question_reports.user_id`.
-- [ ] T051 [US2] Viết gửi và xử lý báo lỗi trong `src/modules/content/reports.ts`, `src/app/api/reports/route.ts`, `src/app/admin/reports/page.tsx`; thêm nút báo lỗi trong `src/components/attempt/report-button.tsx`
-- [ ] T052 [US2] Mở rộng `tests/e2e/admin-content.spec.ts` với soạn, sửa, gỡ và báo lỗi
+- [X] T046 [P] [US2] Viết test phiên bản trong `tests/integration/content-versions.test.ts`: sửa bản đã xuất bản, bản mới thay bản cũ, gỡ, lịch sử giữ nguyên, tối đa một bản đang soạn
+- [X] T047 [P] [US2] Viết test báo lỗi trong `tests/integration/question-reports.test.ts`: chỉ chủ lượt làm gửi được, chỉ quản trị viên xem được
+- [X] T048 [US2] Viết tạo, sửa, tạo phiên bản mới và gỡ trong `src/modules/content/editing.ts`
+- [X] T049 [US2] Tạo biểu mẫu soạn và sửa trong `src/components/admin/item-editor.tsx` và `src/app/admin/content/new/page.tsx`; nối vào `src/app/admin/content/[itemId]/page.tsx`
+- [X] T050 [US2] Tạo bảng báo lỗi và migration trong `src/db/schema/reports.ts`. Ràng buộc: `data-model.md` `question_reports.reason`, `data-model.md` `question_reports.note`, `data-model.md` `question_reports.status`, `data-model.md` `question_reports.user_id`.
+- [X] T051 [US2] Viết gửi và xử lý báo lỗi trong `src/modules/content/reports.ts`, `src/app/api/reports/route.ts`, `src/app/admin/reports/page.tsx`; thêm nút báo lỗi trong `src/components/attempt/report-button.tsx`
+- [X] T052 [US2] Mở rộng `tests/e2e/admin-content.spec.ts` với soạn, sửa, gỡ và báo lỗi
 
 **Dừng để chủ dự án xem**: soạn, sửa, gỡ một câu và gửi một báo lỗi.
 

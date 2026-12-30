@@ -27,6 +27,9 @@ export default async function ContentPage({ searchParams }: PageProps<"/admin/co
   return (
     <>
       <PageHeader title="Nội dung" />
+      <ButtonLink href="/admin/content/new" className="mb-8">
+        Soạn mục mới
+      </ButtonLink>
       <form className="mb-6 flex flex-wrap items-end gap-3" key={`${partId}-${status}`}>
         <label className="min-w-40 flex-1 font-medium sm:flex-none">
           Phần thi

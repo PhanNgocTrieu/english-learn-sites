@@ -1,4 +1,4 @@
-import { expect, test } from "./fixtures";
+import { expect, switchToAdmin, test } from "./fixtures";
 import { openQuestion, resetLearner } from "./learner";
 
 test.describe.configure({ mode: "serial" });
@@ -113,4 +113,28 @@ test("câu trả lời chưa gửi vẫn còn sau khi tải lại trang", async 
   await page.unrouteAll();
   await page.reload();
   await expect(page.getByText("Chính xác")).toBeVisible();
+});
+
+test("báo lỗi một câu, quản trị viên thấy và xử lý", async ({ page, expectAccessible }, { project }) => {
+  const note = `Ghi chú ${project.name}`;
+  await page.goto("/practice");
+  await page.getByRole("button", { name: /^Bắt đầu Part 5/ }).click();
+  await page.getByRole("radio", { name: /^A/ }).check();
+  await page.getByRole("button", { name: "Kiểm tra đáp án" }).click();
+  await page.getByRole("button", { name: "Báo lỗi câu 1" }).click();
+  await page.getByRole("button", { name: "Gửi báo lỗi" }).click();
+  await expect(page.getByText("Hãy chọn một lý do.")).toBeVisible();
+  await expectAccessible();
+  await page.getByLabel("Đáp án sai").check();
+  await page.getByLabel("Ghi chú").fill(note);
+  await page.getByRole("button", { name: "Gửi báo lỗi" }).click();
+  await expect(page.getByText("Đã gửi báo lỗi.")).toBeVisible();
+
+  await switchToAdmin(page);
+  await page.getByRole("link", { name: "Báo lỗi" }).click();
+  const report = page.getByRole("listitem").filter({ hasText: note });
+  await expect(report).toContainText("Đáp án sai");
+  await expectAccessible();
+  await report.getByRole("button", { name: "Đã xử lý" }).click();
+  await expect(report).toBeHidden();
 });
