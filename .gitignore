@@ -1,0 +1,26 @@
+# Phụ thuộc và bản build
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Khóa bí mật và cấu hình riêng của máy
+.env*
+!.env.example
+*.pem
+*.key
+.claude/settings.local.json
+
+# Kết quả test
+test-results/
+playwright-report/
+
+# Khác
+*.log
+.DS_Store
+.vscode/
+.idea/
