@@ -5,9 +5,9 @@
   "disclaimer": "TOEIC là nhãn hiệu đã đăng ký của ETS. Website này không được ETS bảo trợ hoặc chấp thuận.",
   "enabled": true,
   "parts": [
-    { "code": "5", "name": "Part 5: Hoàn thành câu", "choiceCount": 4 },
-    { "code": "6", "name": "Part 6: Hoàn thành đoạn văn", "choiceCount": 4 },
-    { "code": "7", "name": "Part 7: Đọc hiểu", "choiceCount": 4 }
+    { "code": "5", "name": "Part 5: Hoàn thành câu", "format": "sentence", "choiceCount": 4 },
+    { "code": "6", "name": "Part 6: Hoàn thành đoạn văn", "format": "cloze", "choiceCount": 4 },
+    { "code": "7", "name": "Part 7: Đọc hiểu", "format": "reading", "choiceCount": 4 }
   ],
   "blueprints": [
     {

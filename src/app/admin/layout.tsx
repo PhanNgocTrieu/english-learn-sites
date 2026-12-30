@@ -8,6 +8,8 @@ export const metadata: Metadata = { title: { default: "Quản trị", template: 
 
 const items: NavItem[] = [
   { href: "/admin", label: "Tổng quan" },
+  { href: "/admin/content", label: "Nội dung" },
+  { href: "/admin/import", label: "Nhập file" },
   { href: "/", label: "Xem trang người học" },
 ];
 

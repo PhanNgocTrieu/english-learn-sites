@@ -35,10 +35,11 @@ File JSON, UTF-8, tối đa 5 MB và 500 mục. Zod trong `src/modules/content` 
 
 ## Quy tắc
 
-- `passages`: danh sách `{ "title": string | null, "kind": string, "text": string }`. Part 5 để trống; Part 6 và 7 có ít nhất một bài. Chỗ trống Part 6 ghi là `[[1]]`, `[[2]]`, khớp thứ tự câu hỏi; `stem` của Part 6 được để trống.
+- `passages`: danh sách `{ "title": string | null, "kind": string, "text": string }`. Theo `format` của part trong cấu hình kỳ thi: `sentence` (Part 5) để trống; `cloze` (Part 6) và `reading` (Part 7) có ít nhất một bài. Chỗ trống của `cloze` ghi là `[[1]]`, `[[2]]`, khớp thứ tự câu hỏi, và `stem` được để trống.
+- `choices`: khóa là các chữ cái liên tiếp từ `A`, đúng số lựa chọn của part.
 - `origin`: `ai_draft`, `curated` hoặc `adapted`.
 - Văn bản là chữ thuần. HTML không được hiển thị như HTML.
-- **Lỗi, không nhập mục đó**: sai cấu trúc hoặc kiểu, part không tồn tại, sai số lựa chọn, đáp án không nằm trong lựa chọn, `externalId` trùng trong file hoặc đã có trong hệ thống.
+- **Lỗi, không nhập mục đó**: sai cấu trúc hoặc kiểu, part không tồn tại, sai số hoặc lặp lựa chọn, thiếu `stem`, sai chỗ trống, `source.url` không phải http(s), đáp án không nằm trong lựa chọn, `externalId` trùng trong file hoặc đã có trong hệ thống.
 - **Cảnh báo, vẫn thành bản nháp**: thiếu giải thích, nguồn hoặc giấy phép; nội dung trùng. Các mục thiếu này bị chặn ở bước duyệt.
 - Trường lạ bị báo lỗi. Vì vậy file không thể khai `status` hay người duyệt.
 - JSON không đọc được hoặc sai `schemaVersion` hay `exam`: từ chối cả file.

@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "exam": "toeic-reading",
+  "items": [
+    {
+      "externalId": "mixed-ok",
+      "part": "5",
+      "passages": [],
+      "questions": [
+        {
+          "stem": "Mr. Lopez ______ the report yesterday.",
+          "choices": {
+            "A": "finish",
+            "B": "finishes",
+            "C": "finished",
+            "D": "finishing"
+          },
+          "answer": "C",
+          "explanationVi": "“Yesterday” cho biết thì quá khứ đơn."
+        }
+      ],
+      "glossary": [],
+      "source": {
+        "origin": "ai_draft",
+        "name": "Nội dung mẫu của dự án",
+        "url": null,
+        "license": "Nội dung của dự án",
+        "attributionRequired": false,
+        "attributionText": null
+      }
+    },
+    {
+      "externalId": "mixed-wrong-answer",
+      "part": "5",
+      "passages": [],
+      "questions": [
+        {
+          "stem": "The meeting starts ______ noon.",
+          "choices": {
+            "A": "at",
+            "B": "on",
+            "C": "in",
+            "D": "of"
+          },
+          "answer": "E",
+          "explanationVi": "“At” đi với giờ."
+        }
+      ],
+      "glossary": [],
+      "source": {
+        "origin": "ai_draft",
+        "name": "Nội dung mẫu của dự án",
+        "url": null,
+        "license": "Nội dung của dự án",
+        "attributionRequired": false,
+        "attributionText": null
+      }
+    },
+    {
+      "externalId": "mixed-three-choices",
+      "part": "5",
+      "passages": [],
+      "questions": [
+        {
+          "stem": "The office is ______ the bank.",
+          "choices": {
+            "A": "near",
+            "B": "nearly",
+            "C": "nearness"
+          },
+          "answer": "A",
+          "explanationVi": "“Near” là giới từ."
+        }
+      ],
+      "glossary": [],
+      "source": {
+        "origin": "ai_draft",
+        "name": "Nội dung mẫu của dự án",
+        "url": null,
+        "license": "Nội dung của dự án",
+        "attributionRequired": false,
+        "attributionText": null
+      }
+    },
+    {
+      "externalId": "mixed-no-license",
+      "part": "5",
+      "passages": [],
+      "questions": [
+        {
+          "stem": "Please ______ the door quietly.",
+          "choices": {
+            "A": "close",
+            "B": "closes",
+            "C": "closed",
+            "D": "closing"
+          },
+          "answer": "A",
+          "explanationVi": "Sau “please” dùng động từ nguyên mẫu."
+        }
+      ],
+      "glossary": [],
+      "source": {
+        "origin": "ai_draft",
+        "name": "Nội dung mẫu của dự án",
+        "url": null,
+        "license": null,
+        "attributionRequired": false,
+        "attributionText": null
+      }
+    },
+    {
+      "externalId": "mixed-unknown-part",
+      "part": "9",
+      "passages": [],
+      "questions": [
+        {
+          "stem": "Mr. Lopez ______ the report yesterday.",
+          "choices": {
+            "A": "finish",
+            "B": "finishes",
+            "C": "finished",
+            "D": "finishing"
+          },
+          "answer": "C",
+          "explanationVi": "“Yesterday” cho biết thì quá khứ đơn."
+        }
+      ],
+      "glossary": [],
+      "source": {
+        "origin": "ai_draft",
+        "name": "Nội dung mẫu của dự án",
+        "url": null,
+        "license": "Nội dung của dự án",
+        "attributionRequired": false,
+        "attributionText": null
+      }
+    },
+    {
+      "externalId": "mixed-self-approved",
+      "part": "5",
+      "passages": [],
+      "questions": [
+        {
+          "stem": "Mr. Lopez ______ the report yesterday.",
+          "choices": {
+            "A": "finish",
+            "B": "finishes",
+            "C": "finished",
+            "D": "finishing"
+          },
+          "answer": "C",
+          "explanationVi": "“Yesterday” cho biết thì quá khứ đơn."
+        }
+      ],
+      "glossary": [],
+      "source": {
+        "origin": "ai_draft",
+        "name": "Nội dung mẫu của dự án",
+        "url": null,
+        "license": "Nội dung của dự án",
+        "attributionRequired": false,
+        "attributionText": null
+      },
+      "status": "published"
+    }
+  ]
+}

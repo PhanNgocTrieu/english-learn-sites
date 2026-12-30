@@ -1,0 +1,542 @@
+{
+  "schemaVersion": 1,
+  "exam": "toeic-reading",
+  "items": [
+    {
+      "externalId": "draft-p5-01",
+      "part": "5",
+      "passages": [],
+      "questions": [
+        {
+          "stem": "The marketing team presented a ______ analysis of customer feedback from the spring campaign.",
+          "choices": {
+            "A": "detail",
+            "B": "detailed",
+            "C": "detailing",
+            "D": "details"
+          },
+          "answer": "B",
+          "explanationVi": "Trước danh từ “analysis” cần một tính từ. “Detailed” nghĩa là chi tiết. “Detail” và “details” là danh từ hoặc động từ; “detailing” không dùng để tả một bản phân tích."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "analysis",
+          "meaningVi": "bản phân tích"
+        },
+        {
+          "term": "feedback",
+          "meaningVi": "phản hồi"
+        }
+      ],
+      "source": {
+        "origin": "ai_draft",
+        "name": "Bản nháp do Claude soạn cho dự án",
+        "url": null,
+        "license": "Nội dung của dự án",
+        "attributionRequired": false,
+        "attributionText": null
+      }
+    },
+    {
+      "externalId": "draft-p5-02",
+      "part": "5",
+      "passages": [],
+      "questions": [
+        {
+          "stem": "Visitors must sign in at the reception desk ______ entering the laboratory.",
+          "choices": {
+            "A": "before",
+            "B": "until",
+            "C": "during",
+            "D": "among"
+          },
+          "answer": "A",
+          "explanationVi": "“Before + V-ing” nghĩa là trước khi làm gì: phải đăng ký trước khi vào phòng thí nghiệm. “During” và “among” đi với danh từ, còn “until” không hợp nghĩa."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "sign in",
+          "meaningVi": "ký tên khi đến"
+        },
+        {
+          "term": "reception desk",
+          "meaningVi": "quầy lễ tân"
+        }
+      ],
+      "source": {
+        "origin": "ai_draft",
+        "name": "Bản nháp do Claude soạn cho dự án",
+        "url": null,
+        "license": "Nội dung của dự án",
+        "attributionRequired": false,
+        "attributionText": null
+      }
+    },
+    {
+      "externalId": "draft-p5-03",
+      "part": "5",
+      "passages": [],
+      "questions": [
+        {
+          "stem": "Each of the branch managers ______ required to submit a monthly expense report.",
+          "choices": {
+            "A": "are",
+            "B": "were",
+            "C": "have",
+            "D": "is"
+          },
+          "answer": "D",
+          "explanationVi": "Chủ ngữ là “each” (mỗi người), luôn đi với động từ số ít, dù theo sau là danh từ số nhiều “managers”. Vì vậy dùng “is required”."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "branch",
+          "meaningVi": "chi nhánh"
+        },
+        {
+          "term": "expense report",
+          "meaningVi": "báo cáo chi phí"
+        }
+      ],
+      "source": {
+        "origin": "ai_draft",
+        "name": "Bản nháp do Claude soạn cho dự án",
+        "url": null,
+        "license": "Nội dung của dự án",
+        "attributionRequired": false,
+        "attributionText": null
+      }
+    },
+    {
+      "externalId": "draft-p5-04",
+      "part": "5",
+      "passages": [],
+      "questions": [
+        {
+          "stem": "______ the shipment was delayed by a storm, all of the orders were delivered on time.",
+          "choices": {
+            "A": "Because",
+            "B": "Despite",
+            "C": "Although",
+            "D": "Therefore"
+          },
+          "answer": "C",
+          "explanationVi": "Hai vế trái ngược nhau: hàng bị chậm nhưng vẫn giao đúng hạn, nên dùng “although” (mặc dù) + mệnh đề. “Despite” cùng nghĩa nhưng đi với danh từ hoặc V-ing. “Therefore” không nối hai mệnh đề theo cách này."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "shipment",
+          "meaningVi": "lô hàng"
+        },
+        {
+          "term": "on time",
+          "meaningVi": "đúng giờ"
+        }
+      ],
+      "source": {
+        "origin": "ai_draft",
+        "name": "Bản nháp do Claude soạn cho dự án",
+        "url": null,
+        "license": "Nội dung của dự án",
+        "attributionRequired": false,
+        "attributionText": null
+      }
+    },
+    {
+      "externalId": "draft-p5-05",
+      "part": "5",
+      "passages": [],
+      "questions": [
+        {
+          "stem": "Ms. Tran was ______ to regional director after leading the Da Nang office for five years.",
+          "choices": {
+            "A": "enlarged",
+            "B": "invited",
+            "C": "increased",
+            "D": "promoted"
+          },
+          "answer": "D",
+          "explanationVi": "“Be promoted to + chức vụ” nghĩa là được thăng chức lên. “Increase” và “enlarge” nói về số lượng, kích thước; “invite” không đi với chức vụ theo cách này."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "promote",
+          "meaningVi": "thăng chức"
+        },
+        {
+          "term": "regional director",
+          "meaningVi": "giám đốc khu vực"
+        }
+      ],
+      "source": {
+        "origin": "ai_draft",
+        "name": "Bản nháp do Claude soạn cho dự án",
+        "url": null,
+        "license": "Nội dung của dự án",
+        "attributionRequired": false,
+        "attributionText": null
+      }
+    },
+    {
+      "externalId": "draft-p5-06",
+      "part": "5",
+      "passages": [],
+      "questions": [
+        {
+          "stem": "The technician ______ repaired the printer left a list of maintenance tips.",
+          "choices": {
+            "A": "whose",
+            "B": "who",
+            "C": "whom",
+            "D": "which"
+          },
+          "answer": "B",
+          "explanationVi": "Cần đại từ quan hệ chỉ người và làm chủ ngữ cho “repaired”, nên dùng “who”. “Whom” làm tân ngữ, “whose” đi trước danh từ, “which” chỉ vật."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "technician",
+          "meaningVi": "kỹ thuật viên"
+        },
+        {
+          "term": "maintenance",
+          "meaningVi": "bảo trì"
+        }
+      ],
+      "source": {
+        "origin": "ai_draft",
+        "name": "Bản nháp do Claude soạn cho dự án",
+        "url": null,
+        "license": "Nội dung của dự án",
+        "attributionRequired": false,
+        "attributionText": null
+      }
+    },
+    {
+      "externalId": "draft-p5-07",
+      "part": "5",
+      "passages": [],
+      "questions": [
+        {
+          "stem": "The conference rooms on the third floor ______ next week, so meetings will be held downstairs.",
+          "choices": {
+            "A": "will be renovated",
+            "B": "will renovate",
+            "C": "have renovated",
+            "D": "renovating"
+          },
+          "answer": "A",
+          "explanationVi": "Phòng họp không tự sửa mà được sửa, nên cần bị động. “Next week” cho biết thì tương lai: “will be renovated”."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "renovate",
+          "meaningVi": "cải tạo, sửa sang"
+        },
+        {
+          "term": "conference room",
+          "meaningVi": "phòng họp"
+        }
+      ],
+      "source": {
+        "origin": "ai_draft",
+        "name": "Bản nháp do Claude soạn cho dự án",
+        "url": null,
+        "license": "Nội dung của dự án",
+        "attributionRequired": false,
+        "attributionText": null
+      }
+    },
+    {
+      "externalId": "draft-p5-08",
+      "part": "5",
+      "passages": [],
+      "questions": [
+        {
+          "stem": "The new software runs ______ on older computers than the previous version did.",
+          "choices": {
+            "A": "smooth",
+            "B": "smoothly",
+            "C": "more smoothly",
+            "D": "smoothness"
+          },
+          "answer": "C",
+          "explanationVi": "“Than” cho biết đây là so sánh hơn, và cần trạng từ bổ nghĩa cho động từ “runs”. Vì vậy dùng “more smoothly”."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "previous",
+          "meaningVi": "trước đó"
+        },
+        {
+          "term": "smoothly",
+          "meaningVi": "một cách trơn tru"
+        }
+      ],
+      "source": {
+        "origin": "ai_draft",
+        "name": "Bản nháp do Claude soạn cho dự án",
+        "url": null,
+        "license": "Nội dung của dự án",
+        "attributionRequired": false,
+        "attributionText": null
+      }
+    },
+    {
+      "externalId": "draft-p5-09",
+      "part": "5",
+      "passages": [],
+      "questions": [
+        {
+          "stem": "Employees who work from home should make sure that ______ have a secure Internet connection.",
+          "choices": {
+            "A": "them",
+            "B": "their",
+            "C": "theirs",
+            "D": "they"
+          },
+          "answer": "D",
+          "explanationVi": "Vị trí này là chủ ngữ của “have” và thay cho “employees”, nên dùng đại từ chủ ngữ “they”."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "secure",
+          "meaningVi": "an toàn"
+        },
+        {
+          "term": "make sure",
+          "meaningVi": "bảo đảm"
+        }
+      ],
+      "source": {
+        "origin": "ai_draft",
+        "name": "Bản nháp do Claude soạn cho dự án",
+        "url": null,
+        "license": "Nội dung của dự án",
+        "attributionRequired": false,
+        "attributionText": null
+      }
+    },
+    {
+      "externalId": "draft-p5-10",
+      "part": "5",
+      "passages": [],
+      "questions": [
+        {
+          "stem": "The renovation of the lobby is expected to be completed ______ the end of October.",
+          "choices": {
+            "A": "by",
+            "B": "on",
+            "C": "within",
+            "D": "since"
+          },
+          "answer": "A",
+          "explanationVi": "“By + mốc thời gian” chỉ hạn chót: xong muộn nhất vào cuối tháng Mười. “Within” đi với khoảng thời gian (within two weeks); “since” chỉ điểm bắt đầu trong quá khứ; “on” đi với ngày."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "lobby",
+          "meaningVi": "sảnh"
+        },
+        {
+          "term": "be expected to",
+          "meaningVi": "được dự kiến"
+        }
+      ],
+      "source": {
+        "origin": "ai_draft",
+        "name": "Bản nháp do Claude soạn cho dự án",
+        "url": null,
+        "license": "Nội dung của dự án",
+        "attributionRequired": false,
+        "attributionText": null
+      }
+    },
+    {
+      "externalId": "draft-p5-11",
+      "part": "5",
+      "passages": [],
+      "questions": [
+        {
+          "stem": "The company is committed to ______ its use of plastic packaging.",
+          "choices": {
+            "A": "reduce",
+            "B": "reduction",
+            "C": "reducing",
+            "D": "reduced"
+          },
+          "answer": "C",
+          "explanationVi": "Trong “be committed to”, “to” là giới từ nên theo sau là V-ing. “Reduction” là danh từ và không đi thẳng với tân ngữ “its use”."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "be committed to",
+          "meaningVi": "cam kết"
+        },
+        {
+          "term": "packaging",
+          "meaningVi": "bao bì"
+        }
+      ],
+      "source": {
+        "origin": "ai_draft",
+        "name": "Bản nháp do Claude soạn cho dự án",
+        "url": null,
+        "license": "Nội dung của dự án",
+        "attributionRequired": false,
+        "attributionText": null
+      }
+    },
+    {
+      "externalId": "draft-p5-12",
+      "part": "5",
+      "passages": [],
+      "questions": [
+        {
+          "stem": "Please keep your receipt, as it is required for any ______ or exchange.",
+          "choices": {
+            "A": "salary",
+            "B": "refund",
+            "C": "deadline",
+            "D": "agenda"
+          },
+          "answer": "B",
+          "explanationVi": "Giữ hóa đơn để đổi hàng hoặc được hoàn tiền: “refund”. Các từ còn lại nghĩa là tiền lương, hạn chót và chương trình họp."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "receipt",
+          "meaningVi": "hóa đơn, biên lai"
+        },
+        {
+          "term": "refund",
+          "meaningVi": "khoản hoàn tiền"
+        }
+      ],
+      "source": {
+        "origin": "ai_draft",
+        "name": "Bản nháp do Claude soạn cho dự án",
+        "url": null,
+        "license": "Nội dung của dự án",
+        "attributionRequired": false,
+        "attributionText": null
+      }
+    },
+    {
+      "externalId": "draft-p5-13",
+      "part": "5",
+      "passages": [],
+      "questions": [
+        {
+          "stem": "Applicants may submit their documents ______ by e-mail or in person.",
+          "choices": {
+            "A": "both",
+            "B": "neither",
+            "C": "either",
+            "D": "not only"
+          },
+          "answer": "C",
+          "explanationVi": "Cặp “either … or …” nghĩa là hoặc … hoặc …. “Both” đi với “and”, “neither” đi với “nor”, “not only” đi với “but also”."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "applicant",
+          "meaningVi": "người nộp đơn"
+        },
+        {
+          "term": "in person",
+          "meaningVi": "trực tiếp"
+        }
+      ],
+      "source": {
+        "origin": "ai_draft",
+        "name": "Bản nháp do Claude soạn cho dự án",
+        "url": null,
+        "license": "Nội dung của dự án",
+        "attributionRequired": false,
+        "attributionText": null
+      }
+    },
+    {
+      "externalId": "draft-p5-14",
+      "part": "5",
+      "passages": [],
+      "questions": [
+        {
+          "stem": "There is ______ information about the merger on the company's Web site.",
+          "choices": {
+            "A": "many",
+            "B": "few",
+            "C": "a few",
+            "D": "little"
+          },
+          "answer": "D",
+          "explanationVi": "“Information” là danh từ không đếm được, nên chỉ dùng được “little” (rất ít). “Many”, “few”, “a few” đi với danh từ đếm được số nhiều."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "merger",
+          "meaningVi": "sự sáp nhập"
+        }
+      ],
+      "source": {
+        "origin": "ai_draft",
+        "name": "Bản nháp do Claude soạn cho dự án",
+        "url": null,
+        "license": "Nội dung của dự án",
+        "attributionRequired": false,
+        "attributionText": null
+      }
+    },
+    {
+      "externalId": "draft-p5-15",
+      "part": "5",
+      "passages": [],
+      "questions": [
+        {
+          "stem": "Because demand has risen sharply, the factory will ______ operate on weekends.",
+          "choices": {
+            "A": "temporarily",
+            "B": "previously",
+            "C": "recently",
+            "D": "formerly"
+          },
+          "answer": "A",
+          "explanationVi": "“Will” nói về tương lai, nên chỉ “temporarily” (tạm thời) phù hợp. Ba từ còn lại đều nói về quá khứ."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "demand",
+          "meaningVi": "nhu cầu"
+        },
+        {
+          "term": "operate",
+          "meaningVi": "hoạt động"
+        }
+      ],
+      "source": {
+        "origin": "ai_draft",
+        "name": "Bản nháp do Claude soạn cho dự án",
+        "url": null,
+        "license": "Nội dung của dự án",
+        "attributionRequired": false,
+        "attributionText": null
+      }
+    }
+  ]
+}

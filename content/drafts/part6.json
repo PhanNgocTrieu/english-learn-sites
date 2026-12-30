@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "exam": "toeic-reading",
+  "items": [
+    {
+      "externalId": "draft-p6-01",
+      "part": "6",
+      "passages": [
+        {
+          "title": "Elevator maintenance",
+          "kind": "email",
+          "text": "To: All Staff\nFrom: Linh Pham, Facilities Manager\nSubject: Elevator maintenance\n\nDear colleagues,\n\nThe two elevators in the east wing will be out of service on Saturday while technicians carry out routine safety checks. The work is scheduled to begin at 8:00 A.M. and should be [[1]] by 4:00 P.M.\n\n[[2]] this time, please use the elevators in the west wing or the main staircase. Anyone who needs to move heavy equipment should contact my office in advance [[3]] we can arrange assistance.\n\n[[4]] Thank you for your patience."
+        }
+      ],
+      "questions": [
+        {
+          "stem": "",
+          "choices": {
+            "A": "finished",
+            "B": "finishing",
+            "C": "finish",
+            "D": "finishes"
+          },
+          "answer": "A",
+          "explanationVi": "Công việc được hoàn thành nên cần bị động: “should be + phân từ hai”, tức là “should be finished”."
+        },
+        {
+          "stem": "",
+          "choices": {
+            "A": "While",
+            "B": "During",
+            "C": "Meanwhile",
+            "D": "Among"
+          },
+          "answer": "B",
+          "explanationVi": "Trước cụm danh từ “this time” cần giới từ: “during this time” (trong thời gian này). “While” đi với mệnh đề, “meanwhile” là trạng từ đứng một mình."
+        },
+        {
+          "stem": "",
+          "choices": {
+            "A": "in case of",
+            "B": "because of",
+            "C": "so that",
+            "D": "rather than"
+          },
+          "answer": "C",
+          "explanationVi": "Sau chỗ trống là mệnh đề “we can arrange assistance” chỉ mục đích, nên dùng “so that” (để mà). “In case of” và “because of” đi với danh từ."
+        },
+        {
+          "stem": "",
+          "choices": {
+            "A": "The new elevators were installed last year by another company.",
+            "B": "Please return the equipment to the storage room.",
+            "C": "Tickets can be purchased at the front desk.",
+            "D": "I will send a message as soon as the elevators are running again."
+          },
+          "answer": "D",
+          "explanationVi": "Thư báo thang máy tạm ngừng, nên câu kết hợp lý là sẽ báo khi thang máy chạy lại. Các câu khác nói về việc chưa hề được nhắc tới, như vé hay việc trả thiết bị."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "out of service",
+          "meaningVi": "ngừng hoạt động"
+        },
+        {
+          "term": "carry out",
+          "meaningVi": "tiến hành"
+        },
+        {
+          "term": "in advance",
+          "meaningVi": "trước"
+        }
+      ],
+      "source": {
+        "origin": "ai_draft",
+        "name": "Bản nháp do Claude soạn cho dự án",
+        "url": null,
+        "license": "Nội dung của dự án",
+        "attributionRequired": false,
+        "attributionText": null
+      }
+    },
+    {
+      "externalId": "draft-p6-02",
+      "part": "6",
+      "passages": [
+        {
+          "title": "Greenleaf Café Rewards",
+          "kind": "advertisement",
+          "text": "Greenleaf Café is pleased to introduce its new loyalty program. Starting June 1, customers will [[1]] one point for every dollar they spend at any of our four locations. Once you have collected 50 points, you can exchange them for a free drink of your choice.\n\nJoining is easy. Simply download our mobile app and create an account. [[2]] Points are added automatically each time you scan the code at the register.\n\nPlease note that points are valid for twelve months and cannot be [[3]] to another account. For a [[4]] list of terms and conditions, visit our Web site."
+        }
+      ],
+      "questions": [
+        {
+          "stem": "",
+          "choices": {
+            "A": "pay",
+            "B": "owe",
+            "C": "earn",
+            "D": "lend"
+          },
+          "answer": "C",
+          "explanationVi": "Khách mua hàng thì tích được điểm: “earn points”. Các từ còn lại nghĩa là trả, nợ và cho vay."
+        },
+        {
+          "stem": "",
+          "choices": {
+            "A": "The app will be discontinued in June.",
+            "B": "There is no fee to sign up.",
+            "C": "Our drinks are made with local milk.",
+            "D": "Your order will arrive within three days."
+          },
+          "answer": "B",
+          "explanationVi": "Đoạn này nói việc tham gia rất dễ và hướng dẫn tạo tài khoản, nên câu “đăng ký không mất phí” nối tiếp hợp lý. Câu nói ứng dụng sẽ ngừng vào tháng Sáu mâu thuẫn với chương trình vừa ra mắt."
+        },
+        {
+          "stem": "",
+          "choices": {
+            "A": "transferring",
+            "B": "transfer",
+            "C": "transfers",
+            "D": "transferred"
+          },
+          "answer": "D",
+          "explanationVi": "Sau “cannot be” cần phân từ hai để tạo bị động: điểm không thể được chuyển, “cannot be transferred”."
+        },
+        {
+          "stem": "",
+          "choices": {
+            "A": "complete",
+            "B": "completely",
+            "C": "completion",
+            "D": "completes"
+          },
+          "answer": "A",
+          "explanationVi": "Trước danh từ “list” cần tính từ: “a complete list” (danh sách đầy đủ)."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "loyalty program",
+          "meaningVi": "chương trình khách hàng thân thiết"
+        },
+        {
+          "term": "valid",
+          "meaningVi": "có hiệu lực"
+        },
+        {
+          "term": "terms and conditions",
+          "meaningVi": "điều khoản và điều kiện"
+        }
+      ],
+      "source": {
+        "origin": "ai_draft",
+        "name": "Bản nháp do Claude soạn cho dự án",
+        "url": null,
+        "license": "Nội dung của dự án",
+        "attributionRequired": false,
+        "attributionText": null
+      }
+    }
+  ]
+}

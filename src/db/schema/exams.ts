@@ -1,6 +1,13 @@
 import { sql } from "drizzle-orm";
 import { boolean, check, integer, pgTable, primaryKey, real, text, unique, uuid } from "drizzle-orm/pg-core";
 
+/**
+ * Dạng câu hỏi của một part, quyết định cách kiểm tra và hiển thị nội dung:
+ * `sentence` = câu độc lập; `cloze` = bài đọc có chỗ trống `[[1]]`; `reading` = bài đọc kèm câu hỏi.
+ */
+export const PART_FORMATS = ["sentence", "cloze", "reading"] as const;
+export type PartFormat = (typeof PART_FORMATS)[number];
+
 export const exams = pgTable(
   "exams",
   {
@@ -28,10 +35,12 @@ export const examParts = pgTable(
     name: text().notNull(),
     position: integer().notNull(),
     choiceCount: integer("choice_count").notNull(),
+    format: text({ enum: PART_FORMATS }).notNull().default("reading"),
   },
   (table) => [
     unique("exam_parts_exam_code").on(table.examId, table.code),
-    check("exam_parts_choice_count", sql`${table.choiceCount} >= 2`),
+    check("exam_parts_choice_count", sql`${table.choiceCount} between 2 and 26`),
+    check("exam_parts_format", sql`${table.format} in ('sentence', 'cloze', 'reading')`),
   ],
 );
 

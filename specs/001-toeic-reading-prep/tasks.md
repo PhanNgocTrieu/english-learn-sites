@@ -44,22 +44,22 @@
 
 **Independent Test**: Nhập file có cả mục đúng và mục lỗi; duyệt; chỉ mục đã duyệt và xuất bản mới được trả về cho người học.
 
-- [ ] T019 [P] [US2] Viết test kiểm tra nội dung trong `tests/unit/content-validation.test.ts`: mọi quy tắc lỗi và cảnh báo trong `contracts/content-import.md`
-- [ ] T020 [P] [US2] Viết test duyệt trong `tests/integration/content-publishing.test.ts`: chuyển trạng thái hợp lệ và không hợp lệ; thiếu giải thích, nguồn hoặc giấy phép; ghi thẳng vào database cũng bị chặn; người học không thấy bản chưa xuất bản
-- [ ] T021 [P] [US2] Viết test nhập file trong `tests/integration/content-import.test.ts`: file lẫn lỗi, nhập lại, trường lạ, file hỏng, 100 câu dưới 2 phút
-- [ ] T022 [US2] Tạo bảng nội dung và migration trong `src/db/schema/content.ts`. Ràng buộc: `data-model.md` `content_items.external_id`, `data-model.md` `item_versions.status`, `data-model.md` `item_versions.origin`, `data-model.md` `item_versions.source_name`, `data-model.md` `item_versions.license`, `data-model.md` `item_versions.attribution_required`, `data-model.md` `item_versions.attribution_text`, `data-model.md` `item_versions.reviewed_by`, `data-model.md` `item_versions.reviewed_at`, `data-model.md` `questions.id`.
-- [ ] T023 [US2] Viết schema Zod, kiểm tra và fingerprint trong `src/modules/content/validation.ts`. Ràng buộc: `data-model.md` `question_versions.choices`, `data-model.md` `question_versions.correct_key`, `data-model.md` `question_versions.explanation_vi`, `data-model.md` `item_versions.fingerprint`.
-- [ ] T024 [US2] Viết duyệt, trả về nháp và xuất bản trong `src/modules/content/publishing.ts`
-- [ ] T025 [US2] Viết nhập file trong `src/modules/content/import.ts` và API trong `src/app/api/admin/import/route.ts`
-- [ ] T026 [P] [US2] Tạo thành phần hiển thị bài đọc và câu hỏi, gồm chỗ trống `[[1]]` của Part 6 và dòng ghi nguồn, trong `src/components/content/`
-- [ ] T027 [US2] Tạo trang nhập file và báo cáo lỗi trong `src/app/admin/import/page.tsx`
-- [ ] T028 [US2] Tạo danh sách có lọc theo part và trạng thái trong `src/app/admin/content/page.tsx`, trang xem trước và duyệt trong `src/app/admin/content/[itemId]/page.tsx`
-- [ ] T029 [P] [US2] Tạo file mẫu đúng và file mẫu lẫn lỗi trong `content/samples/reading.json` và `content/samples/mixed.json`
-- [ ] T030 [P] [US2] Soạn nháp 15 câu Part 5 mới hoàn toàn trong `content/drafts/part5.json`, `origin` là `ai_draft`
-- [ ] T031 [P] [US2] Soạn nháp 2 bài Part 6, tổng 8 câu, trong `content/drafts/part6.json`, `origin` là `ai_draft`
-- [ ] T032 [P] [US2] Soạn nháp Part 7 tổng 27 câu, gồm 12 câu đoạn đơn và 3 nhóm nhiều bài đọc mỗi nhóm 5 câu, trong `content/drafts/part7.json`, `origin` là `ai_draft`
-- [ ] T033 [US2] Nhập ba file nháp vào môi trường phát triển và soát lại từng đáp án; ghi điểm còn nghi ngờ vào `content/drafts/README.md`. Không tự duyệt
-- [ ] T034 [US2] Viết luồng nhập, duyệt, xuất bản trong `tests/e2e/admin-content.spec.ts`
+- [X] T019 [P] [US2] Viết test kiểm tra nội dung trong `tests/unit/content-validation.test.ts`: mọi quy tắc lỗi và cảnh báo trong `contracts/content-import.md`
+- [X] T020 [P] [US2] Viết test duyệt trong `tests/integration/content-publishing.test.ts`: chuyển trạng thái hợp lệ và không hợp lệ; thiếu giải thích, nguồn hoặc giấy phép; ghi thẳng vào database cũng bị chặn; người học không thấy bản chưa xuất bản
+- [X] T021 [P] [US2] Viết test nhập file trong `tests/integration/content-import.test.ts`: file lẫn lỗi, nhập lại, trường lạ, file hỏng, 100 câu dưới 2 phút
+- [X] T022 [US2] Tạo bảng nội dung và migration trong `src/db/schema/content.ts`. Ràng buộc: `data-model.md` `content_items.external_id`, `data-model.md` `item_versions.status`, `data-model.md` `item_versions.origin`, `data-model.md` `item_versions.source_name`, `data-model.md` `item_versions.license`, `data-model.md` `item_versions.attribution_required`, `data-model.md` `item_versions.attribution_text`, `data-model.md` `item_versions.reviewed_by`, `data-model.md` `item_versions.reviewed_at`, `data-model.md` `questions.id`.
+- [X] T023 [US2] Viết schema Zod, kiểm tra và fingerprint trong `src/modules/content/validation.ts`. Ràng buộc: `data-model.md` `question_versions.choices`, `data-model.md` `question_versions.correct_key`, `data-model.md` `question_versions.explanation_vi`, `data-model.md` `item_versions.fingerprint`.
+- [X] T024 [US2] Viết duyệt, trả về nháp và xuất bản trong `src/modules/content/publishing.ts`
+- [X] T025 [US2] Viết nhập file trong `src/modules/content/import.ts` và API trong `src/app/api/admin/import/route.ts`
+- [X] T026 [P] [US2] Tạo thành phần hiển thị bài đọc và câu hỏi, gồm chỗ trống `[[1]]` của Part 6 và dòng ghi nguồn, trong `src/components/content/`
+- [X] T027 [US2] Tạo trang nhập file và báo cáo lỗi trong `src/app/admin/import/page.tsx`
+- [X] T028 [US2] Tạo danh sách có lọc theo part và trạng thái trong `src/app/admin/content/page.tsx`, trang xem trước và duyệt trong `src/app/admin/content/[itemId]/page.tsx`
+- [X] T029 [P] [US2] Tạo file mẫu đúng và file mẫu lẫn lỗi trong `content/samples/reading.json` và `content/samples/mixed.json`
+- [X] T030 [P] [US2] Soạn nháp 15 câu Part 5 mới hoàn toàn trong `content/drafts/part5.json`, `origin` là `ai_draft`
+- [X] T031 [P] [US2] Soạn nháp 2 bài Part 6, tổng 8 câu, trong `content/drafts/part6.json`, `origin` là `ai_draft`
+- [X] T032 [P] [US2] Soạn nháp Part 7 tổng 27 câu, gồm 12 câu đoạn đơn và 3 nhóm nhiều bài đọc mỗi nhóm 5 câu, trong `content/drafts/part7.json`, `origin` là `ai_draft`
+- [X] T033 [US2] Nhập ba file nháp vào môi trường phát triển và soát lại từng đáp án; ghi điểm còn nghi ngờ vào `content/drafts/README.md`. Không tự duyệt
+- [X] T034 [US2] Viết luồng nhập, duyệt, xuất bản trong `tests/e2e/admin-content.spec.ts`
 
 **Dừng để chủ dự án xem**: nhập và duyệt thử. **Việc của chủ dự án**: duyệt 50 câu nháp; Phase 4 cần ít nhất vài mục của mỗi part để thử thật.
 

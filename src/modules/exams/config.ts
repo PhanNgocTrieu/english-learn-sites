@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 import type { Database } from "../../db/client";
-import { blueprintParts, examBlueprints, examParts, exams } from "../../db/schema";
+import { blueprintParts, examBlueprints, examParts, exams, PART_FORMATS } from "../../db/schema";
 
 const code = z.string().regex(/^[a-z0-9-]+$/);
 const count = z.int().positive();
@@ -18,7 +18,16 @@ const examConfigSchema = z
       .refine(({ min, max }) => min < max, "Điểm thấp nhất phải nhỏ hơn điểm cao nhất."),
     disclaimer: z.string().min(1),
     enabled: z.boolean(),
-    parts: z.array(z.strictObject({ code, name: z.string().min(1), choiceCount: z.int().min(2) })).min(1),
+    parts: z
+      .array(
+        z.strictObject({
+          code,
+          name: z.string().min(1),
+          format: z.enum(PART_FORMATS),
+          choiceCount: z.int().min(2).max(26),
+        }),
+      )
+      .min(1),
     blueprints: z.array(
       z.strictObject({
         code,

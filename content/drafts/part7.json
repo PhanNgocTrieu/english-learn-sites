@@ -1,0 +1,568 @@
+{
+  "schemaVersion": 1,
+  "exam": "toeic-reading",
+  "items": [
+    {
+      "externalId": "draft-p7-01",
+      "part": "7",
+      "passages": [
+        {
+          "title": "Riverside Public Library: Notice to Patrons",
+          "kind": "notice",
+          "text": "The library's reading room will be closed from Monday, March 9, to Friday, March 13, so that new lighting can be installed. The rest of the building, including the children's area and the computer lab, will be open during regular hours.\n\nBooks placed on hold may be picked up at the information desk on the first floor instead of the reading room. Items due during this week may be returned by March 20 without a late fee."
+        }
+      ],
+      "questions": [
+        {
+          "stem": "Why will the reading room be closed?",
+          "choices": {
+            "A": "To repair water damage",
+            "B": "To install new lighting",
+            "C": "To hold a book sale",
+            "D": "To expand the computer lab"
+          },
+          "answer": "B",
+          "explanationVi": "Câu đầu: “so that new lighting can be installed”, tức là để lắp hệ thống đèn mới."
+        },
+        {
+          "stem": "Where can patrons pick up books on hold during the closure?",
+          "choices": {
+            "A": "In the computer lab",
+            "B": "In the children's area",
+            "C": "At the information desk",
+            "D": "In the reading room"
+          },
+          "answer": "C",
+          "explanationVi": "Thông báo viết: “Books placed on hold may be picked up at the information desk on the first floor instead of the reading room.”"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "patron",
+          "meaningVi": "khách sử dụng dịch vụ"
+        },
+        {
+          "term": "on hold",
+          "meaningVi": "được giữ chỗ"
+        },
+        {
+          "term": "late fee",
+          "meaningVi": "phí trả muộn"
+        }
+      ],
+      "source": {
+        "origin": "ai_draft",
+        "name": "Bản nháp do Claude soạn cho dự án",
+        "url": null,
+        "license": "Nội dung của dự án",
+        "attributionRequired": false,
+        "attributionText": null
+      }
+    },
+    {
+      "externalId": "draft-p7-02",
+      "part": "7",
+      "passages": [
+        {
+          "title": null,
+          "kind": "email",
+          "text": "To: Mai Nguyen\nFrom: Daniel Ortiz, Ortiz Furnishings\nSubject: Your order 48213\n\nDear Ms. Nguyen,\n\nThank you for ordering six office chairs from Ortiz Furnishings. Four of the chairs were shipped this morning and should reach you on Thursday. Unfortunately, the remaining two, in dark gray, are out of stock until the end of the month.\n\nYou may wait for the gray chairs, which we would ship at no additional cost. Alternatively, you may accept two black chairs of the same model, which we can send tomorrow. If you prefer the second option, we will also take 10 percent off the price of those two chairs.\n\nPlease reply by Wednesday to let us know your decision.\n\nSincerely,\nDaniel Ortiz"
+        }
+      ],
+      "questions": [
+        {
+          "stem": "What is the purpose of the e-mail?",
+          "choices": {
+            "A": "To request payment",
+            "B": "To confirm a change of address",
+            "C": "To advertise a new product",
+            "D": "To explain a problem with an order"
+          },
+          "answer": "D",
+          "explanationVi": "Thư báo hai chiếc ghế đang hết hàng và đưa ra hai cách xử lý, nên mục đích là giải thích vấn đề của đơn hàng."
+        },
+        {
+          "stem": "How many chairs were shipped this morning?",
+          "choices": {
+            "A": "Two",
+            "B": "Four",
+            "C": "Six",
+            "D": "Ten"
+          },
+          "answer": "B",
+          "explanationVi": "“Four of the chairs were shipped this morning.” Sáu là tổng số ghế đã đặt, hai là số ghế còn thiếu."
+        },
+        {
+          "stem": "What will Ms. Nguyen receive if she accepts the black chairs?",
+          "choices": {
+            "A": "A discount",
+            "B": "An extended warranty",
+            "C": "A free chair",
+            "D": "A full refund"
+          },
+          "answer": "A",
+          "explanationVi": "“We will also take 10 percent off the price of those two chairs”: được giảm 10% giá hai chiếc ghế đó."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "out of stock",
+          "meaningVi": "hết hàng"
+        },
+        {
+          "term": "remaining",
+          "meaningVi": "còn lại"
+        },
+        {
+          "term": "alternatively",
+          "meaningVi": "hoặc là, một cách khác là"
+        }
+      ],
+      "source": {
+        "origin": "ai_draft",
+        "name": "Bản nháp do Claude soạn cho dự án",
+        "url": null,
+        "license": "Nội dung của dự án",
+        "attributionRequired": false,
+        "attributionText": null
+      }
+    },
+    {
+      "externalId": "draft-p7-03",
+      "part": "7",
+      "passages": [
+        {
+          "title": "Local Bakery to Open Second Shop",
+          "kind": "article",
+          "text": "HARTWELL (April 4) - Sunrise Bakery, a family business known for its sourdough bread, will open a second shop on Mill Street this summer. Owner Grace Lam said that the original shop on Park Avenue can no longer keep up with demand, especially on weekends.\n\nThe Mill Street shop, which used to be a flower store, is nearly twice the size of the original. It will include a seating area for thirty customers and a kitchen where visitors can watch the bakers at work. Ms. Lam plans to hire twelve new employees, and interviews will begin in May.\n\n\"We thought about moving to a larger place and closing the first shop,\" Ms. Lam said, \"but our regular customers on Park Avenue asked us to stay.\""
+        }
+      ],
+      "questions": [
+        {
+          "stem": "Why is Sunrise Bakery opening a second shop?",
+          "choices": {
+            "A": "Its lease on Park Avenue has ended.",
+            "B": "The original shop cannot meet demand.",
+            "C": "The owner wants to sell flowers.",
+            "D": "Rent is lower on Mill Street."
+          },
+          "answer": "B",
+          "explanationVi": "Chủ tiệm nói cửa hàng đầu “can no longer keep up with demand”, tức là không còn đáp ứng nổi nhu cầu."
+        },
+        {
+          "stem": "What is indicated about the Mill Street shop?",
+          "choices": {
+            "A": "It is smaller than the original shop.",
+            "B": "It opened in April.",
+            "C": "It was formerly a flower store.",
+            "D": "It will not have any seats."
+          },
+          "answer": "C",
+          "explanationVi": "“Which used to be a flower store”: trước đây là cửa hàng hoa. Bài cũng nói nơi này rộng gần gấp đôi, có ba mươi chỗ ngồi và mở vào mùa hè, nên các ý khác sai."
+        },
+        {
+          "stem": "What did Ms. Lam decide NOT to do?",
+          "choices": {
+            "A": "Hire new employees",
+            "B": "Hold interviews in May",
+            "C": "Let customers watch the bakers",
+            "D": "Close the Park Avenue shop"
+          },
+          "answer": "D",
+          "explanationVi": "Bà từng nghĩ tới việc chuyển đi và đóng cửa hàng đầu, “but our regular customers on Park Avenue asked us to stay”. Vì vậy bà không đóng cửa hàng ở Park Avenue."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "keep up with",
+          "meaningVi": "theo kịp"
+        },
+        {
+          "term": "used to be",
+          "meaningVi": "trước đây từng là"
+        },
+        {
+          "term": "regular customer",
+          "meaningVi": "khách quen"
+        }
+      ],
+      "source": {
+        "origin": "ai_draft",
+        "name": "Bản nháp do Claude soạn cho dự án",
+        "url": null,
+        "license": "Nội dung của dự án",
+        "attributionRequired": false,
+        "attributionText": null
+      }
+    },
+    {
+      "externalId": "draft-p7-04",
+      "part": "7",
+      "passages": [
+        {
+          "title": "Updated travel policy",
+          "kind": "memo",
+          "text": "To: All employees\nFrom: Human Resources\nDate: September 2\nSubject: Updated travel policy\n\nBeginning October 1, all business trips must be booked through the company's new online travel system, TripDesk. Reservations made through other Web sites will no longer be reimbursed.\n\nEmployees should request approval from their supervisor at least two weeks before departure. Once the request is approved, TripDesk will display flights and hotels that fall within the company's spending limits. Meals will continue to be reimbursed up to $60 per day. Receipts must be uploaded to TripDesk within ten days of returning.\n\nTraining sessions on how to use the system will be held on September 15 and 17 in Room 204. Attendance is optional, but those who travel more than three times a year are strongly encouraged to participate. To reserve a seat, contact Omar Hassan at extension 315."
+        }
+      ],
+      "questions": [
+        {
+          "stem": "What is the memo mainly about?",
+          "choices": {
+            "A": "A change in how business trips are booked",
+            "B": "The opening of a new office",
+            "C": "The hiring of a travel agent",
+            "D": "An increase in meal allowances"
+          },
+          "answer": "A",
+          "explanationVi": "Câu đầu nêu ý chính: từ ngày 1 tháng Mười, mọi chuyến công tác phải đặt qua hệ thống TripDesk."
+        },
+        {
+          "stem": "What must employees do before booking a trip?",
+          "choices": {
+            "A": "Upload their receipts",
+            "B": "Attend a training session",
+            "C": "Get approval from a supervisor",
+            "D": "Call Mr. Hassan"
+          },
+          "answer": "C",
+          "explanationVi": "“Employees should request approval from their supervisor”, và chỉ khi được duyệt thì TripDesk mới hiện chuyến bay, khách sạn. Buổi tập huấn là tùy chọn; hóa đơn được tải lên sau chuyến đi."
+        },
+        {
+          "stem": "What is indicated about reimbursement for meals?",
+          "choices": {
+            "A": "It has been increased.",
+            "B": "It depends on the destination.",
+            "C": "It is paid before the trip.",
+            "D": "It will stay the same."
+          },
+          "answer": "D",
+          "explanationVi": "“Meals will continue to be reimbursed up to $60 per day”: từ “continue” cho biết mức này không đổi."
+        },
+        {
+          "stem": "Who is especially encouraged to attend the training?",
+          "choices": {
+            "A": "New employees",
+            "B": "Frequent travelers",
+            "C": "Supervisors",
+            "D": "Human resources staff"
+          },
+          "answer": "B",
+          "explanationVi": "“Those who travel more than three times a year are strongly encouraged to participate”: những người đi công tác thường xuyên."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "reimburse",
+          "meaningVi": "hoàn trả chi phí"
+        },
+        {
+          "term": "departure",
+          "meaningVi": "sự khởi hành"
+        },
+        {
+          "term": "optional",
+          "meaningVi": "không bắt buộc"
+        }
+      ],
+      "source": {
+        "origin": "ai_draft",
+        "name": "Bản nháp do Claude soạn cho dự án",
+        "url": null,
+        "license": "Nội dung của dự án",
+        "attributionRequired": false,
+        "attributionText": null
+      }
+    },
+    {
+      "externalId": "draft-p7-05",
+      "part": "7",
+      "passages": [
+        {
+          "title": "Eastport Small Business Workshop",
+          "kind": "schedule",
+          "text": "Saturday, November 7\nHarbor Community Center\n\n9:00-10:00 Writing a Business Plan, Helen Brooks, Room A\n10:15-11:15 Finding Your First Customers, Ravi Patel, Room B\n11:30-12:30 Managing Cash Flow, Susan Cole, Room A\n12:30-1:30 Lunch (included in the registration fee)\n1:30-2:30 Selling Online, Kenji Mori, Room B\n\nRegistration is $40 per person, or $30 for members of the Eastport Business Association. Please register by October 30 and bring your own laptop for the afternoon session."
+        },
+        {
+          "title": "Workshop registration",
+          "kind": "email",
+          "text": "To: Harbor Community Center\nFrom: Thomas Reed\nDate: October 26\nSubject: Workshop registration\n\nHello,\n\nI would like to register for the workshop on November 7. I have been a member of the Eastport Business Association since last year, and my membership number is 2257.\n\nI run a small repair shop, and I hope to start selling spare parts on the Internet, so I am especially looking forward to one of the sessions. Unfortunately, I have an appointment that morning and will not arrive until about 11:20. Will the materials from the earlier sessions be made available to participants?\n\nAlso, I do not own a laptop. Could I borrow one from the center?\n\nThank you,\nThomas Reed"
+        }
+      ],
+      "questions": [
+        {
+          "stem": "What is included in the registration fee?",
+          "choices": {
+            "A": "A laptop",
+            "B": "Parking",
+            "C": "A meal",
+            "D": "A textbook"
+          },
+          "answer": "C",
+          "explanationVi": "Lịch ghi: “Lunch (included in the registration fee)”."
+        },
+        {
+          "stem": "How much will Mr. Reed most likely pay?",
+          "choices": {
+            "A": "$10",
+            "B": "$30",
+            "C": "$40",
+            "D": "$70"
+          },
+          "answer": "B",
+          "explanationVi": "Cần ghép hai bài: hội viên Eastport Business Association trả 30 đô la, và trong thư ông Reed cho biết ông là hội viên."
+        },
+        {
+          "stem": "Whose session is Mr. Reed most interested in?",
+          "choices": {
+            "A": "Helen Brooks's",
+            "B": "Ravi Patel's",
+            "C": "Susan Cole's",
+            "D": "Kenji Mori's"
+          },
+          "answer": "D",
+          "explanationVi": "Ông Reed muốn bán phụ tùng trên Internet, khớp với buổi “Selling Online” do Kenji Mori phụ trách."
+        },
+        {
+          "stem": "What is the first session that Mr. Reed can attend from the beginning?",
+          "choices": {
+            "A": "Managing Cash Flow",
+            "B": "Writing a Business Plan",
+            "C": "Finding Your First Customers",
+            "D": "Selling Online"
+          },
+          "answer": "A",
+          "explanationVi": "Ông đến khoảng 11:20, nên buổi đầu tiên ông dự được từ đầu là “Managing Cash Flow” lúc 11:30."
+        },
+        {
+          "stem": "What does Mr. Reed ask to do?",
+          "choices": {
+            "A": "Change the date of a session",
+            "B": "Join a business association",
+            "C": "Borrow a computer",
+            "D": "Give a presentation"
+          },
+          "answer": "C",
+          "explanationVi": "Cuối thư: “I do not own a laptop. Could I borrow one from the center?”"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "registration fee",
+          "meaningVi": "phí đăng ký"
+        },
+        {
+          "term": "cash flow",
+          "meaningVi": "dòng tiền"
+        },
+        {
+          "term": "spare part",
+          "meaningVi": "phụ tùng thay thế"
+        }
+      ],
+      "source": {
+        "origin": "ai_draft",
+        "name": "Bản nháp do Claude soạn cho dự án",
+        "url": null,
+        "license": "Nội dung của dự án",
+        "attributionRequired": false,
+        "attributionText": null
+      }
+    },
+    {
+      "externalId": "draft-p7-06",
+      "part": "7",
+      "passages": [
+        {
+          "title": "BrightPath Cleaning Services",
+          "kind": "advertisement",
+          "text": "Let us take care of your office!\n\nBasic Plan: one visit per week; floors and restrooms; $120 per month\nStandard Plan: two visits per week; floors, restrooms, and kitchen; $210 per month\nPremium Plan: five visits per week; all Standard services plus windows; $450 per month\n\nAll plans use environmentally friendly products. Visits take place after 6:00 P.M. so that your staff is not disturbed. New customers who sign a one-year contract by August 31 receive the first month free."
+        },
+        {
+          "title": "Customer review",
+          "kind": "review",
+          "text": "Reviewed by: Anita Shah, Office Manager, Cole & Park Accounting\nDate: December 10\n\nWe signed a one-year contract with BrightPath on August 20. The crew comes twice a week, and our kitchen has never looked better. The cleaners are polite and always lock the doors carefully when they leave.\n\nMy only complaint is about billing. The first invoice included a charge that should not have been there. When I called, however, the representative apologized and corrected the mistake the same day.\n\nWe expect to move to a larger office in the spring, and we plan to change to daily visits then."
+        }
+      ],
+      "questions": [
+        {
+          "stem": "What is stated about all of BrightPath's plans?",
+          "choices": {
+            "A": "They include window cleaning.",
+            "B": "They use environmentally friendly products.",
+            "C": "They require a one-year contract.",
+            "D": "They include daily visits."
+          },
+          "answer": "B",
+          "explanationVi": "“All plans use environmentally friendly products.” Lau cửa sổ và đến năm lần mỗi tuần chỉ có ở gói Premium; hợp đồng một năm chỉ là điều kiện để nhận ưu đãi."
+        },
+        {
+          "stem": "How much does Ms. Shah's company most likely pay per month?",
+          "choices": {
+            "A": "$120",
+            "B": "$210",
+            "C": "$330",
+            "D": "$450"
+          },
+          "answer": "B",
+          "explanationVi": "Đội dọn đến hai lần mỗi tuần và có dọn bếp, khớp với gói Standard giá 210 đô la."
+        },
+        {
+          "stem": "What was most likely wrong with the first invoice?",
+          "choices": {
+            "A": "It included a charge for the first month.",
+            "B": "It was sent to the wrong address.",
+            "C": "It listed the wrong number of employees.",
+            "D": "It arrived several months late."
+          },
+          "answer": "A",
+          "explanationVi": "Công ty ký hợp đồng một năm ngày 20 tháng Tám, trước hạn 31 tháng Tám, nên được miễn phí tháng đầu. Khoản “should not have been there” nhiều khả năng là phí tháng đầu."
+        },
+        {
+          "stem": "In the review, the word “polite” is closest in meaning to",
+          "choices": {
+            "A": "quick",
+            "B": "quiet",
+            "C": "experienced",
+            "D": "courteous"
+          },
+          "answer": "D",
+          "explanationVi": "“Polite” và “courteous” đều nghĩa là lịch sự. Ba từ kia nghĩa là nhanh, yên lặng và có kinh nghiệm."
+        },
+        {
+          "stem": "What does Ms. Shah's company plan to do in the spring?",
+          "choices": {
+            "A": "Cancel its contract",
+            "B": "Hire its own cleaners",
+            "C": "Switch to a different plan",
+            "D": "Open a second office"
+          },
+          "answer": "C",
+          "explanationVi": "Công ty dự định đổi sang dọn hằng ngày, tức là chuyển sang gói khác. Công ty chuyển tới văn phòng lớn hơn, không phải mở thêm văn phòng thứ hai."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "invoice",
+          "meaningVi": "hóa đơn yêu cầu thanh toán"
+        },
+        {
+          "term": "complaint",
+          "meaningVi": "lời phàn nàn"
+        },
+        {
+          "term": "environmentally friendly",
+          "meaningVi": "thân thiện với môi trường"
+        }
+      ],
+      "source": {
+        "origin": "ai_draft",
+        "name": "Bản nháp do Claude soạn cho dự án",
+        "url": null,
+        "license": "Nội dung của dự án",
+        "attributionRequired": false,
+        "attributionText": null
+      }
+    },
+    {
+      "externalId": "draft-p7-07",
+      "part": "7",
+      "passages": [
+        {
+          "title": "Position Available: Customer Support Specialist",
+          "kind": "advertisement",
+          "text": "Lakeside Software is seeking a customer support specialist for its Brookfield office. Duties include answering customer questions by phone and e-mail, writing help articles, and training new users.\n\nApplicants must have at least two years of experience in customer service and excellent writing skills. The ability to speak a second language is preferred but not required. The position is full-time, with one Saturday shift per month.\n\nSend a résumé and a writing sample to Julia Stein by February 12."
+        },
+        {
+          "title": null,
+          "kind": "email",
+          "text": "To: Julia Stein\nFrom: Marco Silva\nDate: February 9\nSubject: Customer support specialist\n\nDear Ms. Stein,\n\nI am writing to apply for the customer support specialist position. For the past four years, I have worked at a hotel reservations center, where I assist guests in English and Portuguese. Last year I also wrote the guide that our new employees now use during training.\n\nMy résumé is attached. I will be traveling from February 16 to 19, but I can come to your office for an interview at any other time.\n\nSincerely,\nMarco Silva"
+        },
+        {
+          "title": null,
+          "kind": "email",
+          "text": "To: Marco Silva\nFrom: Julia Stein\nDate: February 11\nSubject: Re: Customer support specialist\n\nDear Mr. Silva,\n\nThank you for your application. Your experience is impressive, and we would like to meet you. Interviews will be held on February 17, 18, 19, and 23 at our Brookfield office. Each interview lasts about forty-five minutes and includes a short tour.\n\nBefore we confirm a time, please send the item that was missing from your application. We need to receive it by February 13.\n\nBest regards,\nJulia Stein"
+        }
+      ],
+      "questions": [
+        {
+          "stem": "What is NOT mentioned as a duty of the position?",
+          "choices": {
+            "A": "Training new users",
+            "B": "Writing help articles",
+            "C": "Answering questions by phone",
+            "D": "Designing software"
+          },
+          "answer": "D",
+          "explanationVi": "Quảng cáo nêu trả lời khách qua điện thoại và e-mail, viết bài hướng dẫn và hướng dẫn người dùng mới. Không có việc thiết kế phần mềm."
+        },
+        {
+          "stem": "What preferred qualification does Mr. Silva have?",
+          "choices": {
+            "A": "A university degree",
+            "B": "The ability to speak a second language",
+            "C": "Experience in software sales",
+            "D": "Knowledge of the Brookfield area"
+          },
+          "answer": "B",
+          "explanationVi": "Quảng cáo ưu tiên người nói được ngôn ngữ thứ hai. Ông Silva hỗ trợ khách bằng tiếng Anh và tiếng Bồ Đào Nha."
+        },
+        {
+          "stem": "What did Mr. Silva do last year?",
+          "choices": {
+            "A": "He moved to Brookfield.",
+            "B": "He became a hotel manager.",
+            "C": "He wrote a training guide.",
+            "D": "He took a language course."
+          },
+          "answer": "C",
+          "explanationVi": "“Last year I also wrote the guide that our new employees now use during training.”"
+        },
+        {
+          "stem": "What does Ms. Stein ask Mr. Silva to send?",
+          "choices": {
+            "A": "A writing sample",
+            "B": "A résumé",
+            "C": "A list of references",
+            "D": "A copy of his travel schedule"
+          },
+          "answer": "A",
+          "explanationVi": "Quảng cáo yêu cầu résumé và bài viết mẫu, nhưng ông Silva chỉ gửi résumé. Phần “missing from your application” vì vậy là bài viết mẫu."
+        },
+        {
+          "stem": "When will Mr. Silva most likely be interviewed?",
+          "choices": {
+            "A": "On February 17",
+            "B": "On February 18",
+            "C": "On February 19",
+            "D": "On February 23"
+          },
+          "answer": "D",
+          "explanationVi": "Ông Silva đi vắng từ 16 đến 19 tháng Hai. Trong các ngày phỏng vấn, chỉ còn ngày 23 là phù hợp."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "duty",
+          "meaningVi": "nhiệm vụ"
+        },
+        {
+          "term": "applicant",
+          "meaningVi": "ứng viên"
+        },
+        {
+          "term": "shift",
+          "meaningVi": "ca làm việc"
+        }
+      ],
+      "source": {
+        "origin": "ai_draft",
+        "name": "Bản nháp do Claude soạn cho dự án",
+        "url": null,
+        "license": "Nội dung của dự án",
+        "attributionRequired": false,
+        "attributionText": null
+      }
+    }
+  ]
+}

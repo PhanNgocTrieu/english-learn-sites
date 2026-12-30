@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "exam": "toeic-reading",
+  "items": [
+    {
+      "externalId": "sample-p5-1",
+      "part": "5",
+      "passages": [],
+      "questions": [
+        {
+          "stem": "The new employees will receive ______ identification cards on Monday.",
+          "choices": {
+            "A": "they",
+            "B": "them",
+            "C": "their",
+            "D": "themselves"
+          },
+          "answer": "C",
+          "explanationVi": "Trước danh từ “identification cards” cần tính từ sở hữu “their”."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "identification card",
+          "meaningVi": "thẻ nhận dạng"
+        }
+      ],
+      "source": {
+        "origin": "ai_draft",
+        "name": "Nội dung mẫu của dự án",
+        "url": null,
+        "license": "Nội dung của dự án",
+        "attributionRequired": false,
+        "attributionText": null
+      }
+    },
+    {
+      "externalId": "sample-p5-2",
+      "part": "5",
+      "passages": [],
+      "questions": [
+        {
+          "stem": "The store will remain open ______ 9:00 P.M. during the holiday season.",
+          "choices": {
+            "A": "until",
+            "B": "between",
+            "C": "at",
+            "D": "into"
+          },
+          "answer": "A",
+          "explanationVi": "“Remain open until” nghĩa là mở cửa cho tới một thời điểm."
+        }
+      ],
+      "glossary": [],
+      "source": {
+        "origin": "ai_draft",
+        "name": "Nội dung mẫu của dự án",
+        "url": null,
+        "license": "Ví dụ về giấy phép cần ghi nguồn",
+        "attributionRequired": true,
+        "attributionText": "Nội dung mẫu, dự án English Learn Sites"
+      }
+    },
+    {
+      "externalId": "sample-p6-1",
+      "part": "6",
+      "passages": [
+        {
+          "title": "Tell us what you think",
+          "kind": "notice",
+          "text": "Thank you for [[1]] the Maple Street Museum. Please [[2]] this short survey before you leave."
+        }
+      ],
+      "questions": [
+        {
+          "stem": "",
+          "choices": {
+            "A": "visit",
+            "B": "visiting",
+            "C": "visitor",
+            "D": "visited"
+          },
+          "answer": "B",
+          "explanationVi": "Sau giới từ “for” dùng V-ing: “thank you for visiting”."
+        },
+        {
+          "stem": "",
+          "choices": {
+            "A": "complete",
+            "B": "completes",
+            "C": "completing",
+            "D": "completion"
+          },
+          "answer": "A",
+          "explanationVi": "Sau “please” dùng động từ nguyên mẫu để đưa ra lời đề nghị."
+        }
+      ],
+      "glossary": [],
+      "source": {
+        "origin": "ai_draft",
+        "name": "Nội dung mẫu của dự án",
+        "url": null,
+        "license": "Nội dung của dự án",
+        "attributionRequired": false,
+        "attributionText": null
+      }
+    },
+    {
+      "externalId": "sample-p7-1",
+      "part": "7",
+      "passages": [
+        {
+          "title": "Oak Lane Home Goods",
+          "kind": "schedule",
+          "text": "Monday to Saturday: 9:00 A.M.-8:00 P.M.\nSunday: 10:00 A.M.-4:00 P.M."
+        },
+        {
+          "title": null,
+          "kind": "message",
+          "text": "Hi Ben, I need to return the lamp I bought at Oak Lane. I work late all week, so I will go on Sunday. - Carol Hill"
+        }
+      ],
+      "questions": [
+        {
+          "stem": "When does the shop close on Sundays?",
+          "choices": {
+            "A": "At 4:00 P.M.",
+            "B": "At 5:00 P.M.",
+            "C": "At 6:00 P.M.",
+            "D": "At 8:00 P.M."
+          },
+          "answer": "A",
+          "explanationVi": "Bảng giờ ghi Chủ nhật mở từ 10:00 A.M. đến 4:00 P.M."
+        },
+        {
+          "stem": "Why will Ms. Hill visit on Sunday?",
+          "choices": {
+            "A": "To apply for a job",
+            "B": "To return a lamp",
+            "C": "To meet the owner",
+            "D": "To buy a gift"
+          },
+          "answer": "B",
+          "explanationVi": "Tin nhắn viết: “I need to return the lamp.”"
+        }
+      ],
+      "glossary": [],
+      "source": {
+        "origin": "ai_draft",
+        "name": "Nội dung mẫu của dự án",
+        "url": null,
+        "license": "Nội dung của dự án",
+        "attributionRequired": false,
+        "attributionText": null
+      }
+    }
+  ]
+}
