@@ -1,6 +1,7 @@
 import { and, eq } from "drizzle-orm";
 import { examParts, itemVersions, contentItems, user, type User } from "@/db/schema";
 import { importContent } from "@/modules/content/import";
+import { approveVersion, publishVersion } from "@/modules/content/publishing";
 import { readExamConfigs, syncExam } from "@/modules/exams/config";
 import { createLocalUsers, LOCAL_ADMIN_ID, LOCAL_LEARNER_ID } from "@/lib/local-users";
 import { importFile } from "../content-factory";
@@ -31,4 +32,16 @@ export async function importOne(item: { externalId: string }): Promise<{ itemId:
     .innerJoin(itemVersions, eq(itemVersions.itemId, contentItems.id))
     .where(eq(contentItems.externalId, item.externalId));
   return row!;
+}
+
+/** Nhập, duyệt và xuất bản các mục, theo đúng quy trình thật. */
+export async function publishItems(admin: User, items: { externalId: string }[]) {
+  const published = [];
+  for (const item of items) {
+    const imported = await importOne(item);
+    await approveVersion(db, imported.versionId, admin);
+    await publishVersion(db, imported.versionId, admin);
+    published.push(imported);
+  }
+  return published;
 }

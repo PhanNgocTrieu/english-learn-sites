@@ -57,9 +57,15 @@ export default async function ItemPage({ params }: PageProps<"/admin/content/[it
         <div className="grid content-start gap-8">
           {content.passages.length > 0 && <PassageView passages={content.passages} />}
           {content.questions.map((question, index) => (
-            <QuestionAnswer key={index} number={index + 1} question={question} />
+            <QuestionAnswer key={index} title={`Câu ${index + 1}`} question={question} />
           ))}
-          <Attribution source={source} />
+          <Attribution
+            attribution={
+              source.attributionRequired && source.attributionText
+                ? { text: source.attributionText, url: source.url }
+                : null
+            }
+          />
           {content.glossary.length > 0 && (
             <section>
               <h2 className="text-lg font-semibold">Từ vựng</h2>

@@ -1,17 +1,17 @@
-import type { ContentSource } from "@/modules/content/validation";
+type AttributionProps = { attribution: { text: string; url: string | null } | null };
 
-/** Dòng ghi nguồn cho người học, chỉ hiện khi giấy phép yêu cầu. */
-export function Attribution({ source }: { source: ContentSource }) {
-  if (!source.attributionRequired || !source.attributionText) return null;
+/** Dòng ghi nguồn cho người học, chỉ có khi giấy phép yêu cầu. */
+export function Attribution({ attribution }: AttributionProps) {
+  if (!attribution) return null;
   return (
     <p className="text-sm text-muted">
       Nguồn:{" "}
-      {source.url ? (
-        <a href={source.url} rel="noreferrer" className="underline underline-offset-4">
-          {source.attributionText}
+      {attribution.url ? (
+        <a href={attribution.url} rel="noreferrer" className="underline underline-offset-4">
+          {attribution.text}
         </a>
       ) : (
-        source.attributionText
+        attribution.text
       )}
     </p>
   );

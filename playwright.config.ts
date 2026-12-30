@@ -10,7 +10,8 @@ export default defineConfig({
   use: { baseURL: `http://localhost:${port}`, locale: "vi-VN", actionTimeout: 10_000, trace: "retain-on-failure" },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
-    { name: "mobile", use: { ...devices["Desktop Chrome"], viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true } },
+    // Hai kích thước dùng chung người học cục bộ, nên chạy lần lượt.
+    { name: "mobile", dependencies: ["desktop"], use: { ...devices["Desktop Chrome"], viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true } },
   ],
   webServer: {
     command: `pnpm exec tsx tests/e2e/prepare.ts && pnpm exec next dev -H localhost -p ${port}`,

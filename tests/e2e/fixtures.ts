@@ -9,6 +9,8 @@ type Fixtures = {
 export const test = base.extend<Fixtures>({
   expectAccessible: async ({ page }, use) => {
     await use(async () => {
+      // Next.js gửi tiêu đề sau phần nội dung khi chuyển trang.
+      await expect(page).toHaveTitle(/./);
       const { violations } = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
         .analyze();

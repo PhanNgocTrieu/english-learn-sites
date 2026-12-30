@@ -111,7 +111,7 @@ tests/
 | Giao diện | Gọn, tập trung đọc: nền sáng, nhiều khoảng trắng, một màu nhấn. Dark mode để sau |
 | Giải thích Part 6 và 7 | Ngay sau mỗi câu |
 | Câu bỏ trống khi thi thử | Không vào danh sách ôn |
-| Nhịp làm | Dừng sau mỗi phần để chủ dự án chạy thử |
+| Nhịp làm | Ban đầu dừng sau mỗi phần. Từ phần 4 (đổi ngày 2026-12-30): làm liền tới hết phần 9, chủ dự án kiểm tra một lần; vẫn commit sau mỗi phần |
 | Mã nguồn | https://github.com/PhanNgocTrieu/english-learn-sites (công khai) |
 
 ## Rủi ro

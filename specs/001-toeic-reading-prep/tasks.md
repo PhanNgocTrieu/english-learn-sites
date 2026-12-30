@@ -8,7 +8,7 @@
 
 **Ký hiệu**: `[P]` = làm song song được, vì khác file và không chờ task chưa xong. `[US1]`…`[US5]` = user story trong spec.md.
 
-**Kết thúc mỗi phase**: chạy `pnpm check`, `pnpm test`, `pnpm test:e2e`; kiểm tra không có khóa bí mật trong thay đổi; commit và push nhánh `001-toeic-reading-prep`; dừng để chủ dự án chạy thử.
+**Kết thúc mỗi phase**: chạy `pnpm check`, `pnpm test`, `pnpm test:e2e`; kiểm tra không có khóa bí mật trong thay đổi; commit và push nhánh `001-toeic-reading-prep`. Từ phase 4 đến 9 làm liền, chủ dự án kiểm tra một lần ở cuối phase 9.
 
 ## Phase 1: Setup
 
@@ -69,17 +69,17 @@
 
 **Independent Test**: Làm hết một lượt của từng part và đối chiếu kết quả với đáp án đã duyệt.
 
-- [ ] T035 [P] [US1] Viết test chọn câu và chấm bài trong `tests/unit/practice.test.ts`: ưu tiên câu chưa làm, không tách nhóm, không đủ câu, chấm mọi câu mẫu đúng
-- [ ] T036 [P] [US1] Viết test lượt luyện trong `tests/integration/practice-attempts.test.ts`: tiếp tục lượt dở, xác nhận hai lần, thay lượt, không đọc được lượt của người khác, không lộ đáp án câu chưa xác nhận, sửa nội dung không đổi kết quả cũ
-- [ ] T037 [US1] Tạo bảng lượt làm và migration trong `src/db/schema/attempts.ts`. Ràng buộc: `data-model.md` `attempts.user_id`, `data-model.md` `attempts.mode`, `data-model.md` `attempts.status`, `data-model.md` `attempts.form_id`, `data-model.md` `attempts.deadline_at`, `data-model.md` `attempt_questions.confirmed_at`, `data-model.md` `attempt_questions.is_correct`.
-- [ ] T038 [US1] Viết chọn câu trong `src/modules/attempts/selection.ts` và chấm bài trong `src/modules/attempts/grading.ts`
-- [ ] T039 [US1] Viết tạo, đọc và xác nhận câu của lượt luyện trong `src/modules/attempts/practice.ts`
-- [ ] T040 [US1] Viết `POST /api/attempts`, `GET /api/attempts/{id}`, `PUT /api/attempts/{id}/questions/{position}` cho chế độ luyện tập trong `src/app/api/attempts/`
-- [ ] T041 [P] [US1] Viết hàng đợi câu trả lời chưa gửi trong `src/lib/answer-queue.ts` và test trong `tests/unit/answer-queue.test.ts`
-- [ ] T042 [US1] Tạo trang chọn part và số câu, báo khi không đủ câu, cho tiếp tục lượt dở, trong `src/app/(learner)/practice/page.tsx`
-- [ ] T043 [US1] Tạo màn hình làm bài trong `src/app/(learner)/attempts/[id]/page.tsx` và `src/components/attempt/`: desktop chia đôi, điện thoại chuyển giữa bài đọc và câu hỏi, đúng/sai có icon và chữ, trạng thái chưa lưu
-- [ ] T044 [US1] Tạo tổng kết lượt luyện trong `src/components/attempt/practice-summary.tsx`
-- [ ] T045 [US1] Viết luồng Part 5 và Part 7, tải lại trang, mất mạng, bàn phím và 360px trong `tests/e2e/practice.spec.ts`; đo phản hồi dưới 1 giây
+- [X] T035 [P] [US1] Viết test chọn câu và chấm bài trong `tests/unit/practice.test.ts`: ưu tiên câu chưa làm, không tách nhóm, không đủ câu, chấm mọi câu mẫu đúng
+- [X] T036 [P] [US1] Viết test lượt luyện trong `tests/integration/practice-attempts.test.ts`: tiếp tục lượt dở, xác nhận hai lần, thay lượt, không đọc được lượt của người khác, không lộ đáp án câu chưa xác nhận, sửa nội dung không đổi kết quả cũ
+- [X] T037 [US1] Tạo bảng lượt làm và migration trong `src/db/schema/attempts.ts`. Ràng buộc: `data-model.md` `attempts.user_id`, `data-model.md` `attempts.mode`, `data-model.md` `attempts.status`, `data-model.md` `attempts.form_id`, `data-model.md` `attempts.deadline_at`, `data-model.md` `attempt_questions.confirmed_at`, `data-model.md` `attempt_questions.is_correct`.
+- [X] T038 [US1] Viết chọn câu trong `src/modules/attempts/selection.ts` và chấm bài trong `src/modules/attempts/grading.ts`
+- [X] T039 [US1] Viết tạo, đọc và xác nhận câu của lượt luyện trong `src/modules/attempts/practice.ts`
+- [X] T040 [US1] Viết `POST /api/attempts`, `GET /api/attempts/{id}`, `PUT /api/attempts/{id}/questions/{position}` cho chế độ luyện tập trong `src/app/api/attempts/`
+- [X] T041 [P] [US1] Viết hàng đợi câu trả lời chưa gửi trong `src/lib/answer-queue.ts` và test trong `tests/unit/answer-queue.test.ts`
+- [X] T042 [US1] Tạo trang chọn part và số câu, báo khi không đủ câu, cho tiếp tục lượt dở, trong `src/app/(learner)/practice/page.tsx`
+- [X] T043 [US1] Tạo màn hình làm bài trong `src/app/(learner)/attempts/[id]/page.tsx` và `src/components/attempt/`: desktop chia đôi, điện thoại chuyển giữa bài đọc và câu hỏi, đúng/sai có icon và chữ, trạng thái chưa lưu
+- [X] T044 [US1] Tạo tổng kết lượt luyện trong `src/components/attempt/practice-summary.tsx`
+- [X] T045 [US1] Viết luồng Part 5 và Part 7, tải lại trang, mất mạng, bàn phím và 360px trong `tests/e2e/practice.spec.ts`; đo phản hồi dưới 1 giây
 
 **Dừng để chủ dự án xem**: luyện thử cả ba part. Đây là bản dùng được đầu tiên.
 
